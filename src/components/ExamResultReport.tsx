@@ -29,7 +29,7 @@ export function ExamResultReport({
           {result.examTitle}
         </h2>
         <p className="text-sm text-[#8B929E] mt-1.5">
-          Result classification: <span className="text-[#E5A93C] font-medium">{result.statusLabel}</span>
+          Result classification: <span className="text-[#5B9BF0] font-medium">{result.statusLabel}</span>
           {' · '}Local browser record (connect Supabase for verified persistent exam history)
         </p>
       </div>
@@ -38,7 +38,7 @@ export function ExamResultReport({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 py-8 border-b border-[#242930]">
         <div>
           <p className="text-xs text-[#8B929E] mb-1">Net speed</p>
-          <p className="text-4xl sm:text-5xl font-semibold text-[#E5A93C] tabular-nums">
+          <p className="text-4xl sm:text-5xl font-semibold text-[#5B9BF0] tabular-nums">
             {result.netWpm}
           </p>
           <p className="text-xs text-[#6B7280] mt-1">WPM</p>
@@ -70,11 +70,11 @@ export function ExamResultReport({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4 py-7 border-b border-[#242930] text-sm">
         <div className="flex items-center justify-between py-1.5 border-b border-[#1D2127]">
           <span className="text-[#8B929E]">Correct characters</span>
-          <span className="font-mono tabular-nums text-[#5BBD8C]">{result.correctChars}</span>
+          <span className="font-mono tabular-nums text-[#9FB8DC]">{result.correctChars}</span>
         </div>
         <div className="flex items-center justify-between py-1.5 border-b border-[#1D2127]">
           <span className="text-[#8B929E]">Incorrect characters</span>
-          <span className="font-mono tabular-nums text-[#E05A5A]">{result.incorrectChars}</span>
+          <span className="font-mono tabular-nums text-[#D96B6B]">{result.incorrectChars}</span>
         </div>
         <div className="flex items-center justify-between py-1.5 border-b border-[#1D2127]">
           <span className="text-[#8B929E]">Omitted characters</span>
@@ -103,14 +103,14 @@ export function ExamResultReport({
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 tabular-nums">
             <span className="text-[#C8CDD6]">
               Net WPM delta:{' '}
-              <strong className={result.netWpm >= prevSameLang.netWpm ? 'text-[#5BBD8C]' : 'text-[#E05A5A]'}>
+              <strong className={result.netWpm >= prevSameLang.netWpm ? 'text-[#9FB8DC]' : 'text-[#D96B6B]'}>
                 {result.netWpm >= prevSameLang.netWpm ? '+' : ''}
                 {result.netWpm - prevSameLang.netWpm}
               </strong>
             </span>
             <span className="text-[#C8CDD6]">
               Accuracy delta:{' '}
-              <strong className={result.accuracy >= prevSameLang.accuracy ? 'text-[#5BBD8C]' : 'text-[#E05A5A]'}>
+              <strong className={result.accuracy >= prevSameLang.accuracy ? 'text-[#9FB8DC]' : 'text-[#D96B6B]'}>
                 {result.accuracy >= prevSameLang.accuracy ? '+' : ''}
                 {result.accuracy - prevSameLang.accuracy}%
               </strong>
@@ -123,7 +123,7 @@ export function ExamResultReport({
         <button
           type="button"
           onClick={onRetake}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] transition-colors cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           Retake exam

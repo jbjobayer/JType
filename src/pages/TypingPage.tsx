@@ -21,7 +21,6 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
   const targetText = useMemo(() => {
     const count = mode === 'words' ? wordCount : Math.max(45, Math.ceil(timeSec * 2.2));
     return generateWordStream(language, count);
-    // seed triggers a fresh random word stream
   }, [language, mode, timeSec, wordCount, seed]);
 
   const regenerate = useCallback(() => {
@@ -49,45 +48,46 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
   );
 
   return (
-    <div className="min-h-[calc(100dvh-13rem)] flex flex-col justify-center">
-      {/* Compact single-row Monkeytype-style control strip */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-[#1E2228]">
-        {/* Language switch */}
-        <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
-          <button
-            type="button"
-            onClick={() => setLanguage('en')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-              language === 'en'
-                ? 'bg-[#262B33] text-[#E5A93C]'
-                : 'text-[#8B929E] hover:text-[#E8EAED]'
-            }`}
-          >
-            English
-          </button>
-          <button
-            type="button"
-            onClick={() => setLanguage('bn')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali transition-colors cursor-pointer whitespace-nowrap ${
-              language === 'bn'
-                ? 'bg-[#262B33] text-[#E5A93C]'
-                : 'text-[#8B929E] hover:text-[#E8EAED]'
-            }`}
-          >
-            বাংলা
-          </button>
-        </div>
+    <div className="max-w-4xl mx-auto pt-2 sm:pt-6 md:pt-10 pb-4">
+      <h1 className="sr-only">Jtype — Free Bengali and English Typing Practice</h1>
 
-        {/* Mode & values */}
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+      {/* Compact, balanced control bar: language · mode · values */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#1D2128]">
+        {/* Row 1 on mobile: Language selector + Mode selector side-by-side */}
+        <div className="flex items-center justify-between sm:justify-start gap-2.5">
+          <div className="inline-flex items-center bg-[#171A1F] p-1 rounded-lg border border-[#242931]">
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
+                language === 'en'
+                  ? 'bg-[#232830] text-[#F0F2F5]'
+                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+              }`}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('bn')}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
+                language === 'bn'
+                  ? 'bg-[#232830] text-[#F0F2F5]'
+                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+              }`}
+            >
+              বাংলা
+            </button>
+          </div>
+
+          <div className="inline-flex items-center bg-[#171A1F] p-1 rounded-lg border border-[#242931]">
             <button
               type="button"
               onClick={() => setMode('time')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 mode === 'time'
-                  ? 'bg-[#262B33] text-[#E8EAED]'
-                  : 'text-[#8B929E] hover:text-[#E8EAED]'
+                  ? 'bg-[#232830] text-[#F0F2F5]'
+                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
               }`}
             >
               Time
@@ -95,52 +95,56 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
             <button
               type="button"
               onClick={() => setMode('words')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 mode === 'words'
-                  ? 'bg-[#262B33] text-[#E8EAED]'
-                  : 'text-[#8B929E] hover:text-[#E8EAED]'
+                  ? 'bg-[#232830] text-[#F0F2F5]'
+                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
               }`}
             >
               Words
             </button>
           </div>
+        </div>
 
-          <div className="flex items-center gap-1 text-xs tabular-nums">
-            {mode === 'time'
-              ? TIME_OPTIONS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setTimeSec(opt)}
-                    className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                      timeSec === opt
-                        ? 'text-[#E5A93C] bg-[#E5A93C]/10'
-                        : 'text-[#8B929E] hover:text-[#E8EAED]'
-                    }`}
-                  >
-                    {opt}s
-                  </button>
-                ))
-              : WORD_OPTIONS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setWordCount(opt)}
-                    className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                      wordCount === opt
-                        ? 'text-[#E5A93C] bg-[#E5A93C]/10'
-                        : 'text-[#8B929E] hover:text-[#E8EAED]'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-          </div>
+        {/* Row 2 on mobile: Time/Word duration options */}
+        <div
+          className="flex items-center justify-between sm:justify-end gap-1 text-xs tabular-nums"
+          role="group"
+          aria-label={mode === 'time' ? 'Test duration options' : 'Word count options'}
+        >
+          {mode === 'time'
+            ? TIME_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setTimeSec(opt)}
+                  className={`flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[34px] ${
+                    timeSec === opt
+                      ? 'text-[#5B9BF0] bg-[#5B9BF0]/10'
+                      : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  }`}
+                >
+                  {opt}s
+                </button>
+              ))
+            : WORD_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setWordCount(opt)}
+                  className={`flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[34px] ${
+                    wordCount === opt
+                      ? 'text-[#5B9BF0] bg-[#5B9BF0]/10'
+                      : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
         </div>
       </div>
 
-      {/* Main visual focus: clean open typing area */}
-      <h1 className="sr-only">Jtype — Free Bengali and English Typing Practice</h1>
+      {/* Central direct-typing stage */}
       <TypingEngine
         targetText={targetText}
         language={language}

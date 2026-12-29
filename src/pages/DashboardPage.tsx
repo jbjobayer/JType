@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import {
   ResponsiveContainer,
-  AreaChart,
-  Area,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -115,7 +115,7 @@ export function DashboardPage({
         </div>
         <div>
           <p className="text-xs text-[#8B929E] mb-1">Best WPM</p>
-          <p className="text-3xl font-semibold text-[#E5A93C] tabular-nums">
+          <p className="text-3xl font-semibold text-[#5B9BF0] tabular-nums">
             {stats.bestWpm}
           </p>
         </div>
@@ -148,7 +148,7 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('typing')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
           >
             Start typing
             <ArrowRight className="w-4 h-4" />
@@ -163,35 +163,29 @@ export function DashboardPage({
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="jtypeWpmFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#E5A93C" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#E5A93C" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
+                <LineChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
                   <CartesianGrid stroke="#22272F" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="session" stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
                   <YAxis stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#181B1F',
+                      backgroundColor: '#171A1F',
                       border: '1px solid #2A3038',
                       borderRadius: '8px',
-                      color: '#E8EAED',
+                      color: '#F0F2F5',
                       fontSize: '12px',
                     }}
                   />
-                  <Area
+                  <Line
                     type="monotone"
                     dataKey="wpm"
                     name="WPM"
-                    stroke="#E5A93C"
+                    stroke="#5B9BF0"
                     strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#jtypeWpmFill)"
+                    dot={{ r: 2.5, fill: '#5B9BF0', strokeWidth: 0 }}
+                    activeDot={{ r: 4, fill: '#5B9BF0' }}
                   />
-                </AreaChart>
+                </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -203,35 +197,29 @@ export function DashboardPage({
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="jtypeAccFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#5BBD8C" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#5BBD8C" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
+                <LineChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
                   <CartesianGrid stroke="#22272F" strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="session" stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
                   <YAxis domain={[0, 100]} stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#181B1F',
+                      backgroundColor: '#171A1F',
                       border: '1px solid #2A3038',
                       borderRadius: '8px',
-                      color: '#E8EAED',
+                      color: '#F0F2F5',
                       fontSize: '12px',
                     }}
                   />
-                  <Area
+                  <Line
                     type="monotone"
                     dataKey="accuracy"
                     name="Accuracy %"
-                    stroke="#5BBD8C"
+                    stroke="#9FB8DC"
                     strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#jtypeAccFill)"
+                    dot={{ r: 2.5, fill: '#9FB8DC', strokeWidth: 0 }}
+                    activeDot={{ r: 4, fill: '#9FB8DC' }}
                   />
-                </AreaChart>
+                </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -248,7 +236,7 @@ export function DashboardPage({
         </div>
         <div className="w-full h-2 rounded-full bg-[#1C2026] overflow-hidden">
           <div
-            className="h-full bg-[#E5A93C] rounded-full transition-transform duration-300 origin-left"
+            className="h-full bg-[#5B9BF0] rounded-full transition-transform duration-300 origin-left"
             style={{ transform: `scaleX(${stageProgressPct / 100})` }}
           />
         </div>
@@ -274,7 +262,7 @@ export function DashboardPage({
                     </p>
                   </div>
                   <div className="text-right tabular-nums shrink-0">
-                    <p className="font-mono font-medium text-[#E5A93C]">{s.wpm} WPM</p>
+                    <p className="font-mono font-medium text-[#5B9BF0]">{s.wpm} WPM</p>
                     <p className="text-xs text-[#8B929E]">{s.accuracy}%</p>
                   </div>
                 </div>
@@ -289,7 +277,7 @@ export function DashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('exam')}
-              className="text-xs text-[#E5A93C] hover:underline cursor-pointer"
+              className="text-xs text-[#5B9BF0] hover:underline cursor-pointer"
             >
               Take exam
             </button>

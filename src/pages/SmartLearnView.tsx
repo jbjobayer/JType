@@ -133,7 +133,7 @@ export function SmartLearnView({
               type="button"
               onClick={() => onLanguageChange('en')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                language === 'en' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               English
@@ -142,7 +142,7 @@ export function SmartLearnView({
               type="button"
               onClick={() => onLanguageChange('bn')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                language === 'bn' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা
@@ -172,7 +172,7 @@ export function SmartLearnView({
           </span>
           <span>
             Focused weak keys:{' '}
-            <span className={language === 'bn' ? 'font-bengali text-[#E5A93C]' : 'font-mono text-[#E5A93C] uppercase'}>
+            <span className={language === 'bn' ? 'font-bengali text-[#5B9BF0]' : 'font-mono text-[#5B9BF0] uppercase'}>
               {weakChars.join('  ')}
             </span>
           </span>
@@ -201,9 +201,9 @@ export function SmartLearnView({
                   !unlocked
                     ? 'bg-[#14171A] border-[#1E2228] text-[#454C57]'
                     : isWeak
-                    ? 'bg-[#E5A93C]/12 border-[#E5A93C]/50 text-[#E5A93C]'
+                    ? 'bg-[#5B9BF0]/12 border-[#5B9BF0]/50 text-[#5B9BF0]'
                     : accuracy !== null && accuracy >= 95
-                    ? 'bg-[#5BBD8C]/10 border-[#5BBD8C]/40 text-[#E8EAED]'
+                    ? 'bg-[#9FB8DC]/10 border-[#9FB8DC]/40 text-[#E8EAED]'
                     : 'bg-[#181B1F] border-[#282E37] text-[#C8CDD6]'
                 }`}
               >

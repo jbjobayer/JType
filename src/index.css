@@ -2,22 +2,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
-  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bn: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", "Kalpurush", sans-serif;
+  --font-mono: "JetBrains Mono", "Hind Siliguri", "Noto Sans Bengali", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #111315;
-  --color-surface: #181b1f;
-  --color-surface-elevated: #20242a;
-  --color-line: #282d35;
-  --color-line-subtle: #1f242b;
-  --color-ink: #e8eaed;
-  --color-ink-muted: #8b929e;
-  --color-ink-dim: #5d6470;
-  --color-accent: #e5a93c;
-  --color-accent-hover: #f0b850;
-  --color-err: #e05a5a;
-  --color-ok: #5bbd8c;
+  --color-canvas: #101215;
+  --color-surface: #171a1f;
+  --color-surface-elevated: #1f2329;
+  --color-line: #272c34;
+  --color-line-subtle: #1d2128;
+  --color-ink: #f0f2f5;
+  --color-ink-muted: #8a929e;
+  --color-ink-dim: #5c6370;
+  --color-accent: #5b9bf0;
+  --color-accent-hover: #72abf5;
+  --color-err: #d96b6b;
+  --color-ok: #d4d9e1;
 }
 
 @layer base {
@@ -43,6 +43,9 @@
 
 .font-bengali {
   font-family: var(--font-bn);
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
 }
 
 .tabular-nums {
@@ -72,7 +75,6 @@
   }
 }
 
-/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

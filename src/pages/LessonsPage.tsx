@@ -104,7 +104,7 @@ export function LessonsPage({
             onClick={() => setSubMode('book')}
             className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               subMode === 'book'
-                ? 'bg-[#E5A93C] text-[#111315] font-semibold'
+                ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
                 : 'text-[#8B929E] hover:text-[#E8EAED]'
             }`}
           >
@@ -115,7 +115,7 @@ export function LessonsPage({
             onClick={() => setSubMode('smart')}
             className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               subMode === 'smart'
-                ? 'bg-[#E5A93C] text-[#111315] font-semibold'
+                ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
                 : 'text-[#8B929E] hover:text-[#E8EAED]'
             }`}
           >
@@ -140,7 +140,7 @@ export function LessonsPage({
                   type="button"
                   onClick={() => handleLanguageSwitch('en')}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                    language === 'en' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                    language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
                   }`}
                 >
                   English
@@ -149,7 +149,7 @@ export function LessonsPage({
                   type="button"
                   onClick={() => handleLanguageSwitch('bn')}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                    language === 'bn' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                    language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
                   }`}
                 >
                   বাংলা
@@ -162,7 +162,7 @@ export function LessonsPage({
                     type="button"
                     onClick={() => setBnLayout('unicode')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      bnLayout === 'unicode' ? 'text-[#E5A93C] bg-[#E5A93C]/10' : 'text-[#8B929E]'
+                      bnLayout === 'unicode' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#8B929E]'
                     }`}
                   >
                     Unicode
@@ -171,7 +171,7 @@ export function LessonsPage({
                     type="button"
                     onClick={() => setBnLayout('bijoy')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      bnLayout === 'bijoy' ? 'text-[#E5A93C] bg-[#E5A93C]/10' : 'text-[#8B929E]'
+                      bnLayout === 'bijoy' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#8B929E]'
                     }`}
                   >
                     Bijoy Map
@@ -204,7 +204,7 @@ export function LessonsPage({
                       <span
                         className={`text-sm font-semibold ${
                           lesson.language === 'bn' ? 'font-bengali' : ''
-                        } ${isSelected ? 'text-[#E5A93C]' : 'text-[#E8EAED]'}`}
+                        } ${isSelected ? 'text-[#5B9BF0]' : 'text-[#E8EAED]'}`}
                       >
                         {lesson.label}
                       </span>
@@ -250,7 +250,7 @@ export function LessonsPage({
                     </div>
                     {progressForLesson && progressForLesson.bestWpm > 0 && (
                       <div className="text-right text-xs text-[#8B929E] tabular-nums">
-                        Best: <strong className="text-[#E5A93C]">{progressForLesson.bestWpm} WPM</strong>
+                        Best: <strong className="text-[#5B9BF0]">{progressForLesson.bestWpm} WPM</strong>
                         {' · '}
                         {progressForLesson.bestAccuracy}%
                       </div>
@@ -272,12 +272,12 @@ export function LessonsPage({
                           }}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                             isActive
-                              ? 'bg-[#252A32] text-[#E5A93C]'
+                              ? 'bg-[#252A32] text-[#5B9BF0]'
                               : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#181B1F]'
                           }`}
                         >
                           {done ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#5BBD8C]" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#9FB8DC]" />
                           ) : (
                             <Circle className="w-3.5 h-3.5 text-[#4B525E]" />
                           )}
@@ -330,7 +330,7 @@ export function LessonsPage({
                   /* Honest missing book content state */
                   <div className="rounded-xl bg-[#16191D] border border-[#242930] p-6 sm:p-8 space-y-5">
                     <div className="flex items-start gap-3">
-                      <BookOpen className="w-5 h-5 text-[#E5A93C] shrink-0 mt-0.5" />
+                      <BookOpen className="w-5 h-5 text-[#5B9BF0] shrink-0 mt-0.5" />
                       <div className="space-y-1.5">
                         <p className="text-sm font-medium text-[#E8EAED]">
                           Book content not yet supplied for {activeLesson.label} ({activeStage.type})
@@ -350,7 +350,7 @@ export function LessonsPage({
                           ? 'এখানে বইয়ের মূল অনুশীলন পাঠ্য পেস্ট করুন...'
                           : 'Paste exact exercise text from your book here...'
                       }
-                      className={`w-full rounded-lg bg-[#111315] border border-[#2A3038] px-4 py-3 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#E5A93C] outline-none ${
+                      className={`w-full rounded-lg bg-[#111315] border border-[#2A3038] px-4 py-3 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#5B9BF0] outline-none ${
                         activeLesson.language === 'bn' ? 'font-bengali' : 'font-mono'
                       }`}
                     />
@@ -360,7 +360,7 @@ export function LessonsPage({
                         type="button"
                         disabled={customDraft.trim().length === 0}
                         onClick={() => setUseTempPractice(true)}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       >
                         Practice pasted text
                       </button>

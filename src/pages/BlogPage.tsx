@@ -18,7 +18,7 @@ function ArticleImage({ post, aspectClass }: { post: BlogPost; aspectClass: stri
       <div
         className={`w-full ${aspectClass} rounded-lg bg-[#181C21] border border-[#242A32] flex flex-col justify-between p-5`}
       >
-        <BookOpen className="w-5 h-5 text-[#E5A93C]/75" />
+        <BookOpen className="w-5 h-5 text-[#5B9BF0]/75" />
         <p className="text-sm font-medium text-[#C8CDD6] line-clamp-2">{post.category}</p>
       </div>
     );
@@ -101,7 +101,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
 
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#8B929E]">
-            <span className="text-[#E5A93C]">{activePost.category}</span>
+            <span className="text-[#5B9BF0]">{activePost.category}</span>
             <span aria-hidden="true">·</span>
             <span>{activePost.publishedAt}</span>
             <span aria-hidden="true">·</span>
@@ -152,7 +152,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
                 <p className="text-xs text-[#8B929E]">
                   {post.category} · {post.readTimeMin} min
                 </p>
-                <h3 className="text-sm font-semibold text-[#E8EAED] group-hover:text-[#E5A93C] transition-colors leading-snug">
+                <h3 className="text-sm font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-snug">
                   {post.title}
                 </h3>
               </button>
@@ -182,7 +182,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles..."
             aria-label="Search blog articles"
-            className="w-full rounded-lg bg-[#181B1F] border border-[#252A32] pl-9 pr-3 py-2 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#E5A93C] outline-none"
+            className="w-full rounded-lg bg-[#181B1F] border border-[#252A32] pl-9 pr-3 py-2 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#5B9BF0] outline-none"
           />
         </div>
       </div>
@@ -201,7 +201,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
             <p className="text-xs text-[#8B929E]">
               Featured · {featuredPost.category} · {featuredPost.readTimeMin} min read
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#E8EAED] group-hover:text-[#E5A93C] transition-colors leading-tight tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-tight tracking-tight">
               {featuredPost.title}
             </h2>
             <p className="text-sm text-[#9AA2AF] leading-relaxed">{featuredPost.excerpt}</p>
@@ -222,7 +222,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeCategory === cat
-                  ? 'bg-[#252A32] text-[#E5A93C]'
+                  ? 'bg-[#252A32] text-[#5B9BF0]'
                   : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#171A1E]'
               }`}
             >
@@ -272,7 +272,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
                 <p className="text-xs text-[#8B929E]">
                   {post.category} · {post.publishedAt} · {post.readTimeMin} min
                 </p>
-                <h3 className="text-base font-semibold text-[#E8EAED] group-hover:text-[#E5A93C] transition-colors leading-snug">
+                <h3 className="text-base font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-snug">
                   {post.title}
                 </h3>
                 <p className="text-sm text-[#8B929E] line-clamp-2 leading-relaxed">

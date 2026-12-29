@@ -195,13 +195,13 @@ export function AdminPage({
           </p>
         </div>
         {notice && (
-          <span className="text-xs text-[#5BBD8C] font-medium">{notice}</span>
+          <span className="text-xs text-[#9FB8DC] font-medium">{notice}</span>
         )}
       </div>
 
       {/* Explicit security honesty banner */}
       <div className="rounded-lg bg-[#181B1F] border border-[#2C313A] px-4 py-3 flex items-start gap-3 text-xs text-[#A0A7B3]">
-        <ShieldAlert className="w-4 h-4 text-[#E5A93C] shrink-0 mt-0.5" />
+        <ShieldAlert className="w-4 h-4 text-[#5B9BF0] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           Preview admin mode: Changes save to this browser&apos;s local storage only. Production deployment requires Supabase authentication and server-side role-based access control (RBAC) — never rely solely on frontend route checks for real security.
         </p>
@@ -216,7 +216,7 @@ export function AdminPage({
             onClick={() => setSection(t.id)}
             className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
               section === t.id
-                ? 'bg-[#E5A93C] text-[#111315] font-semibold'
+                ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
                 : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#181B1F]'
             }`}
           >
@@ -240,7 +240,7 @@ export function AdminPage({
           </div>
           <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
             <p className="text-xs text-[#8B929E] mb-1">Local typing sessions</p>
-            <p className="text-3xl font-semibold text-[#E5A93C] tabular-nums">{sessions.length}</p>
+            <p className="text-3xl font-semibold text-[#5B9BF0] tabular-nums">{sessions.length}</p>
           </div>
           <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
             <p className="text-xs text-[#8B929E] mb-1">Local exam attempts</p>
@@ -310,7 +310,7 @@ export function AdminPage({
                 <button
                   type="button"
                   onClick={handleSavePost}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   {editingPostId ? 'Update post' : 'Save post'}
@@ -352,7 +352,7 @@ export function AdminPage({
                       type="button"
                       onClick={() => handleDeletePost(p.id)}
                       aria-label={`Delete ${p.title}`}
-                      className="p-1.5 rounded text-[#8B929E] hover:text-[#E05A5A] hover:bg-[#1C2026] cursor-pointer"
+                      className="p-1.5 rounded text-[#8B929E] hover:text-[#D96B6B] hover:bg-[#1C2026] cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -384,7 +384,7 @@ export function AdminPage({
                 setNewCategory('');
                 flash('Category added.');
               }}
-              className="px-4 py-2 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold cursor-pointer"
             >
               Add
             </button>
@@ -399,7 +399,7 @@ export function AdminPage({
                     onSaveCategories(categories.filter((c) => c !== cat));
                     flash('Category removed.');
                   }}
-                  className="text-xs text-[#8B929E] hover:text-[#E05A5A] cursor-pointer"
+                  className="text-xs text-[#8B929E] hover:text-[#D96B6B] cursor-pointer"
                 >
                   Remove
                 </button>
@@ -468,7 +468,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={handleSaveLessonStage}
-            className="px-5 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] cursor-pointer"
+            className="px-5 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] cursor-pointer"
           >
             Save stage text
           </button>
@@ -586,7 +586,7 @@ export function AdminPage({
                 setNewPassageText('');
                 flash('Passage saved locally.');
               }}
-              className="px-4 py-2 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold cursor-pointer"
             >
               Add passage
             </button>
@@ -610,7 +610,7 @@ export function AdminPage({
                     onSavePassages(passages.filter((x) => x.id !== p.id));
                     flash('Passage removed.');
                   }}
-                  className="text-xs text-[#8B929E] hover:text-[#E05A5A] cursor-pointer shrink-0"
+                  className="text-xs text-[#8B929E] hover:text-[#D96B6B] cursor-pointer shrink-0"
                 >
                   Delete
                 </button>

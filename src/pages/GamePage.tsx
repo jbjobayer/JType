@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw, Heart } from 'lucide-react';
 import type { Language, TypingSessionRecord } from '../types';
 import { BENGALI_WORDS, ENGLISH_WORDS } from '../data/wordBanks';
+import { normalizeUnicode } from '../utils/typingMetrics';
 
 type Difficulty = 'easy' | 'medium' | 'hard';
 type GameStatus = 'idle' | 'playing' | 'gameover';
@@ -169,17 +170,23 @@ export function GamePage({ onRecordSession }: GamePageProps) {
     return () => window.cancelAnimationFrame(frameId);
   }, [status, difficulty, spawnWord]);
 
-  const handleTyping = (value: string) => {
+  const handleTyping = (value: string, composing = false) => {
     if (status !== 'playing') return;
     const clean = value.trimStart();
-    if (clean.length > typed.length) {
-      const prefixMatch = words.some((w) => w.text.startsWith(clean));
+    if (composing) {
+      setTyped(clean);
+      return;
+    }
+    const cleanNorm = normalizeUnicode(clean);
+    const prevNorm = normalizeUnicode(typed);
+    if (cleanNorm.length > prevNorm.length) {
+      const prefixMatch = words.some((w) => normalizeUnicode(w.text).startsWith(cleanNorm));
       if (!prefixMatch) {
         setErrors((e) => e + 1);
       }
     }
 
-    const match = words.find((w) => w.text === clean);
+    const match = words.find((w) => normalizeUnicode(w.text) === cleanNorm);
     if (match) {
       const cfg = DIFFICULTY_CFG[difficulty];
       const nextStreak = streak + 1;
@@ -187,7 +194,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
       setScore((s) => s + cfg.pts + Math.min(20, nextStreak * 2));
       setStreak(nextStreak);
       setHits((h) => h + 1);
-      setCharsTyped((c) => c + Array.from(match.text).length);
+      setCharsTyped((c) => c + Array.from(normalizeUnicode(match.text)).length);
       setTyped('');
       if (words.length <= 1) spawnWord();
     } else {
@@ -220,7 +227,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
               disabled={status === 'playing'}
               onClick={() => setLanguage('en')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors disabled:opacity-50 ${
-                language === 'en' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               English
@@ -230,7 +237,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
               disabled={status === 'playing'}
               onClick={() => setLanguage('bn')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors disabled:opacity-50 ${
-                language === 'bn' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা
@@ -261,7 +268,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm tabular-nums">
         <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[#8B929E]">
           <span>
-            Score <strong className="text-[#E5A93C] font-semibold ml-1 text-base">{score}</strong>
+            Score <strong className="text-[#5B9BF0] font-semibold ml-1 text-base">{score}</strong>
           </span>
           <span>
             Words <strong className="text-[#E8EAED] font-medium ml-1">{hits}</strong>
@@ -282,7 +289,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             <Heart
               key={i}
               className={`w-4 h-4 transition-colors ${
-                i < lives ? 'text-[#E05A5A] fill-[#E05A5A]' : 'text-[#2D333C]'
+                i < lives ? 'text-[#D96B6B] fill-[#D96B6B]' : 'text-[#2D333C]'
               }`}
             />
           ))}
@@ -297,23 +304,32 @@ export function GamePage({ onRecordSession }: GamePageProps) {
         {/* Falling words */}
         {status === 'playing' &&
           words.map((word) => {
-            const isMatchedPrefix = typed.length > 0 && word.text.startsWith(typed);
-            const matchedPart = isMatchedPrefix ? typed : '';
-            const restPart = isMatchedPrefix ? word.text.slice(typed.length) : word.text;
+            const normWord = normalizeUnicode(word.text);
+            const normTyped = normalizeUnicode(typed);
+            const isMatchedPrefix = normTyped.length > 0 && normWord.startsWith(normTyped);
+            const matchedPart = language === 'en' && isMatchedPrefix ? typed : '';
+            const restPart = language === 'en' && isMatchedPrefix ? word.text.slice(typed.length) : word.text;
             return (
               <div
                 key={word.id}
+                lang={language === 'bn' ? 'bn' : 'en'}
                 style={{ left: `${word.x}%`, top: `${word.y}%` }}
                 className={`absolute -translate-x-1/2 px-2.5 py-1 rounded-md border transition-colors whitespace-nowrap select-none ${
                   language === 'bn' ? 'font-bengali text-lg' : 'font-mono text-base'
                 } ${
                   isMatchedPrefix
-                    ? 'bg-[#22272F] border-[#E5A93C]/70 text-[#E8EAED]'
+                    ? 'bg-[#22272F] border-[#5B9BF0]/70 text-[#F0F2F5]'
                     : 'bg-[#191D22]/90 border-[#282E37] text-[#C8CDD6]'
                 }`}
               >
-                {matchedPart && <span className="text-[#E5A93C]">{matchedPart}</span>}
-                <span>{restPart}</span>
+                {language === 'bn' ? (
+                  word.text
+                ) : (
+                  <>
+                    {matchedPart && <span className="text-[#5B9BF0]">{matchedPart}</span>}
+                    <span>{restPart}</span>
+                  </>
+                )}
               </div>
             );
           })}
@@ -330,7 +346,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             <button
               type="button"
               onClick={startGame}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] transition-colors cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               Start game
@@ -343,7 +359,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
           <div className="absolute inset-0 bg-[#111315]/88 backdrop-blur-[2px] flex flex-col items-center justify-center gap-6 px-6 text-center">
             <div>
               <p className="text-xs text-[#8B929E] mb-1">Game complete</p>
-              <p className="text-5xl font-semibold text-[#E5A93C] tabular-nums">{score}</p>
+              <p className="text-5xl font-semibold text-[#5B9BF0] tabular-nums">{score}</p>
               <p className="text-sm text-[#8B929E] mt-2 tabular-nums">
                 {hits} words · {liveWpm} WPM · {liveAccuracy}% accuracy
               </p>
@@ -351,7 +367,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             <button
               type="button"
               onClick={startGame}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               Play again
@@ -366,7 +382,12 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             type="text"
             value={typed}
             disabled={status !== 'playing'}
-            onChange={(e) => handleTyping(e.target.value)}
+            lang={language === 'bn' ? 'bn' : 'en'}
+            onChange={(e) => {
+              const nativeEv = e.nativeEvent as InputEvent | undefined;
+              handleTyping(e.target.value, Boolean(nativeEv?.isComposing));
+            }}
+            onCompositionEnd={(e) => handleTyping(e.currentTarget.value, false)}
             placeholder={
               status === 'playing'
                 ? language === 'bn'

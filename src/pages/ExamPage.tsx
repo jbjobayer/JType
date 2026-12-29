@@ -159,7 +159,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                 setSelectedExamId(null);
               }}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                language === 'en' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               English Exam
@@ -171,7 +171,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                 setSelectedExamId(null);
               }}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                language === 'bn' ? 'bg-[#262B33] text-[#E5A93C]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা পরীক্ষা
@@ -263,7 +263,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                   {exam.isSampleConfig && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#E5A93C]">Sample configurable passage</span>
+                      <span className="text-[#5B9BF0]">Sample configurable passage</span>
                     </>
                   )}
                 </div>
@@ -289,7 +289,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                   e.stopPropagation();
                   startExam(exam);
                 }}
-                className="px-5 py-2.5 rounded-lg bg-[#E5A93C] text-[#111315] text-sm font-semibold hover:bg-[#F0B850] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
+                className="px-5 py-2.5 rounded-lg bg-[#5B9BF0] text-[#0D1117] text-sm font-semibold hover:bg-[#72ABF5] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-center"
               >
                 Start exam
               </button>
@@ -332,7 +332,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                     <td className={`py-3 pr-4 text-[#E8EAED] ${r.language === 'bn' ? 'font-bengali' : ''}`}>
                       {r.examTitle}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#E5A93C] font-medium">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#5B9BF0] font-medium">
                       {r.netWpm}
                     </td>
                     <td className="py-3 px-3 text-right font-mono tabular-nums text-[#C8CDD6]">
