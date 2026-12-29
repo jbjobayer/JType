@@ -187,10 +187,10 @@ export function AdminPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1E2228]">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1C5544]">
         <div>
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight">Admin Panel</h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             Manage blog articles, categories, exact book lessons, passages, and exam settings.
           </p>
         </div>
@@ -200,7 +200,7 @@ export function AdminPage({
       </div>
 
       {/* Explicit security honesty banner */}
-      <div className="rounded-lg bg-[#181B1F] border border-[#2C313A] px-4 py-3 flex items-start gap-3 text-xs text-[#A0A7B3]">
+      <div className="rounded-lg bg-[#144939] border border-[#2B6C58] px-4 py-3 flex items-start gap-3 text-xs text-[#BED4CC]">
         <ShieldAlert className="w-4 h-4 text-[#5B9BF0] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           Preview admin mode: Changes save to this browser&apos;s local storage only. Production deployment requires Supabase authentication and server-side role-based access control (RBAC) — never rely solely on frontend route checks for real security.
@@ -208,7 +208,7 @@ export function AdminPage({
       </div>
 
       {/* Section tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#1E2228] pb-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#1C5544] pb-3">
         {navTabs.map((t) => (
           <button
             key={t.id}
@@ -217,7 +217,7 @@ export function AdminPage({
             className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
               section === t.id
                 ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
-                : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#181B1F]'
+                : 'text-[#A8C2B9] hover:text-[#E8EAED] hover:bg-[#144939]'
             }`}
           >
             {t.label}
@@ -228,22 +228,22 @@ export function AdminPage({
       {/* Overview */}
       {section === 'overview' && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
-            <p className="text-xs text-[#8B929E] mb-1">Published posts</p>
+          <div className="p-5 rounded-xl bg-[#134637] border border-[#1F5C4A]">
+            <p className="text-xs text-[#A8C2B9] mb-1">Published posts</p>
             <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">
               {posts.filter((p) => p.status === 'published').length}
             </p>
           </div>
-          <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
-            <p className="text-xs text-[#8B929E] mb-1">Lesson sets</p>
+          <div className="p-5 rounded-xl bg-[#134637] border border-[#1F5C4A]">
+            <p className="text-xs text-[#A8C2B9] mb-1">Lesson sets</p>
             <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">{lessons.length}</p>
           </div>
-          <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
-            <p className="text-xs text-[#8B929E] mb-1">Local typing sessions</p>
+          <div className="p-5 rounded-xl bg-[#134637] border border-[#1F5C4A]">
+            <p className="text-xs text-[#A8C2B9] mb-1">Local typing sessions</p>
             <p className="text-3xl font-semibold text-[#5B9BF0] tabular-nums">{sessions.length}</p>
           </div>
-          <div className="p-5 rounded-xl bg-[#16191D] border border-[#232830]">
-            <p className="text-xs text-[#8B929E] mb-1">Local exam attempts</p>
+          <div className="p-5 rounded-xl bg-[#134637] border border-[#1F5C4A]">
+            <p className="text-xs text-[#A8C2B9] mb-1">Local exam attempts</p>
             <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">{examResults.length}</p>
           </div>
         </div>
@@ -262,20 +262,20 @@ export function AdminPage({
                 placeholder="Article title"
                 value={postTitle}
                 onChange={(e) => setPostTitle(e.target.value)}
-                className="w-full rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                className="w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
               />
               <input
                 type="text"
                 placeholder="SEO URL slug (auto if empty)"
                 value={postSlug}
                 onChange={(e) => setPostSlug(e.target.value)}
-                className="w-full rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED] font-mono"
+                className="w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED] font-mono"
               />
               <div className="grid grid-cols-2 gap-3">
                 <select
                   value={postCat}
                   onChange={(e) => setPostCat(e.target.value as BlogCategory)}
-                  className="rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                  className="rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
                 >
                   {categories.map((c) => (
                     <option key={c} value={c}>
@@ -286,7 +286,7 @@ export function AdminPage({
                 <select
                   value={postStatus}
                   onChange={(e) => setPostStatus(e.target.value as 'draft' | 'published')}
-                  className="rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                  className="rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
                 >
                   <option value="draft">Draft</option>
                   <option value="published">Published</option>
@@ -297,14 +297,14 @@ export function AdminPage({
                 placeholder="Meta description / excerpt"
                 value={postExcerpt}
                 onChange={(e) => setPostExcerpt(e.target.value)}
-                className="w-full rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                className="w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
               />
               <textarea
                 rows={6}
                 placeholder="Article body (separate paragraphs with a blank line)"
                 value={postBody}
                 onChange={(e) => setPostBody(e.target.value)}
-                className="w-full rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                className="w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
               />
               <div className="flex items-center gap-2">
                 <button
@@ -319,7 +319,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={resetPostForm}
-                    className="px-4 py-2 rounded-lg bg-[#1C2026] text-sm text-[#A0A7B3] cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#195241] text-sm text-[#BED4CC] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -330,12 +330,12 @@ export function AdminPage({
 
           <div className="lg:col-span-7 space-y-3">
             <h2 className="text-base font-semibold text-[#E8EAED]">All articles ({posts.length})</h2>
-            <div className="divide-y divide-[#1E2228] border-y border-[#1E2228]">
+            <div className="divide-y divide-[#1C5544] border-y border-[#1C5544]">
               {posts.map((p) => (
                 <div key={p.id} className="py-3.5 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-[#E8EAED] truncate">{p.title}</p>
-                    <p className="text-xs text-[#6B7280] mt-0.5">
+                    <p className="text-xs text-[#8AA99D] mt-0.5">
                       {p.category} · {p.status} · {p.publishedAt}
                     </p>
                   </div>
@@ -344,7 +344,7 @@ export function AdminPage({
                       type="button"
                       onClick={() => loadPostToEdit(p)}
                       aria-label={`Edit ${p.title}`}
-                      className="p-1.5 rounded text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#1C2026] cursor-pointer"
+                      className="p-1.5 rounded text-[#A8C2B9] hover:text-[#E8EAED] hover:bg-[#195241] cursor-pointer"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -352,7 +352,7 @@ export function AdminPage({
                       type="button"
                       onClick={() => handleDeletePost(p.id)}
                       aria-label={`Delete ${p.title}`}
-                      className="p-1.5 rounded text-[#8B929E] hover:text-[#D96B6B] hover:bg-[#1C2026] cursor-pointer"
+                      className="p-1.5 rounded text-[#A8C2B9] hover:text-[#F08080] hover:bg-[#195241] cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -373,7 +373,7 @@ export function AdminPage({
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
               placeholder="New category name"
-              className="flex-1 rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+              className="flex-1 rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
             />
             <button
               type="button"
@@ -389,7 +389,7 @@ export function AdminPage({
               Add
             </button>
           </div>
-          <div className="divide-y divide-[#1E2228] border-y border-[#1E2228]">
+          <div className="divide-y divide-[#1C5544] border-y border-[#1C5544]">
             {categories.map((cat) => (
               <div key={cat} className="py-3 flex items-center justify-between text-sm">
                 <span className="text-[#E8EAED]">{cat}</span>
@@ -399,7 +399,7 @@ export function AdminPage({
                     onSaveCategories(categories.filter((c) => c !== cat));
                     flash('Category removed.');
                   }}
-                  className="text-xs text-[#8B929E] hover:text-[#D96B6B] cursor-pointer"
+                  className="text-xs text-[#A8C2B9] hover:text-[#F08080] cursor-pointer"
                 >
                   Remove
                 </button>
@@ -412,7 +412,7 @@ export function AdminPage({
       {/* Lesson Content Editor — allows pasting exact supplied book text */}
       {section === 'lessons' && selectedLesson && (
         <div className="max-w-3xl space-y-5">
-          <p className="text-sm text-[#8B929E]">
+          <p className="text-sm text-[#A8C2B9]">
             Paste exact exercises from your supplied English or Bengali typing book to populate each stage without modifying the book sequence.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -425,7 +425,7 @@ export function AdminPage({
                 const found = lessons.find((l) => l.id === nextId);
                 setStageTextDraft(found?.stages[0]?.practiceText ?? '');
               }}
-              className="rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+              className="rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
             >
               {lessons.map((l) => (
                 <option key={l.id} value={l.id}>
@@ -441,7 +441,7 @@ export function AdminPage({
                 setStageIdx(idx);
                 setStageTextDraft(selectedLesson.stages[idx]?.practiceText ?? '');
               }}
-              className="rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+              className="rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
             >
               {selectedLesson.stages.map((s, idx) => (
                 <option key={s.id} value={idx}>
@@ -460,7 +460,7 @@ export function AdminPage({
                 ? 'মূল বইয়ের অনুশীলন টেক্সট এখানে লিখুন বা পেস্ট করুন...'
                 : 'Paste exact book exercise text here...'
             }
-            className={`w-full rounded-lg bg-[#111315] border border-[#2A3038] px-4 py-3 text-sm text-[#E8EAED] ${
+            className={`w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-4 py-3 text-sm text-[#E8EAED] ${
               selectedLesson.language === 'bn' ? 'font-bengali' : 'font-mono'
             }`}
           />
@@ -481,17 +481,17 @@ export function AdminPage({
           {exams.map((exam) => (
             <div
               key={exam.id}
-              className="rounded-xl bg-[#16191D] border border-[#242930] p-5 space-y-4"
+              className="rounded-xl bg-[#134637] border border-[#225F4D] p-5 space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className={`text-sm font-semibold text-[#E8EAED] ${exam.language === 'bn' ? 'font-bengali' : ''}`}>
                   {exam.title}
                 </h3>
-                <span className="text-xs text-[#6B7280]">{exam.language.toUpperCase()}</span>
+                <span className="text-xs text-[#8AA99D]">{exam.language.toUpperCase()}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <label className="space-y-1">
-                  <span className="text-[#8B929E] block">Duration (minutes)</span>
+                  <span className="text-[#A8C2B9] block">Duration (minutes)</span>
                   <input
                     type="number"
                     min={1}
@@ -503,11 +503,11 @@ export function AdminPage({
                         exams.map((ex) => (ex.id === exam.id ? { ...ex, durationMinutes: val } : ex))
                       );
                     }}
-                    className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                    className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[#8B929E] block">Error penalty chars</span>
+                  <span className="text-[#A8C2B9] block">Error penalty chars</span>
                   <input
                     type="number"
                     min={0}
@@ -519,7 +519,7 @@ export function AdminPage({
                         exams.map((ex) => (ex.id === exam.id ? { ...ex, errorPenaltyChars: val } : ex))
                       );
                     }}
-                    className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                    className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
                   />
                 </label>
               </div>
@@ -531,7 +531,7 @@ export function AdminPage({
                     exams.map((ex) => (ex.id === exam.id ? { ...ex, passage: e.target.value } : ex))
                   );
                 }}
-                className={`w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED] ${
+                className={`w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED] ${
                   exam.language === 'bn' ? 'font-bengali' : ''
                 }`}
               />
@@ -550,12 +550,12 @@ export function AdminPage({
                 placeholder="Passage title"
                 value={newPassageTitle}
                 onChange={(e) => setNewPassageTitle(e.target.value)}
-                className="sm:col-span-2 rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                className="sm:col-span-2 rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
               />
               <select
                 value={newPassageLang}
                 onChange={(e) => setNewPassageLang(e.target.value as 'en' | 'bn')}
-                className="rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+                className="rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
               >
                 <option value="en">English</option>
                 <option value="bn">Bengali</option>
@@ -566,7 +566,7 @@ export function AdminPage({
               placeholder="Passage text"
               value={newPassageText}
               onChange={(e) => setNewPassageText(e.target.value)}
-              className="w-full rounded-lg bg-[#111315] border border-[#2A3038] px-3 py-2 text-sm text-[#E8EAED]"
+              className="w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-sm text-[#E8EAED]"
             />
             <button
               type="button"
@@ -592,15 +592,15 @@ export function AdminPage({
             </button>
           </div>
 
-          <div className="divide-y divide-[#1E2228] border-y border-[#1E2228]">
+          <div className="divide-y divide-[#1C5544] border-y border-[#1C5544]">
             {passages.map((p) => (
               <div key={p.id} className="py-4 flex items-start justify-between gap-4">
                 <div>
                   <p className="text-sm font-medium text-[#E8EAED]">
                     {p.title}{' '}
-                    <span className="text-xs text-[#6B7280]">· {p.language.toUpperCase()}</span>
+                    <span className="text-xs text-[#8AA99D]">· {p.language.toUpperCase()}</span>
                   </p>
-                  <p className={`text-xs text-[#8B929E] mt-1 line-clamp-2 ${p.language === 'bn' ? 'font-bengali' : ''}`}>
+                  <p className={`text-xs text-[#A8C2B9] mt-1 line-clamp-2 ${p.language === 'bn' ? 'font-bengali' : ''}`}>
                     {p.text}
                   </p>
                 </div>
@@ -610,7 +610,7 @@ export function AdminPage({
                     onSavePassages(passages.filter((x) => x.id !== p.id));
                     flash('Passage removed.');
                   }}
-                  className="text-xs text-[#8B929E] hover:text-[#D96B6B] cursor-pointer shrink-0"
+                  className="text-xs text-[#A8C2B9] hover:text-[#F08080] cursor-pointer shrink-0"
                 >
                   Delete
                 </button>

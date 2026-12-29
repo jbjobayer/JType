@@ -6,18 +6,18 @@
   --font-bn: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", "Kalpurush", sans-serif;
   --font-mono: "JetBrains Mono", "Hind Siliguri", "Noto Sans Bengali", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #101215;
-  --color-surface: #171a1f;
-  --color-surface-elevated: #1f2329;
-  --color-line: #272c34;
-  --color-line-subtle: #1d2128;
-  --color-ink: #f0f2f5;
-  --color-ink-muted: #8a929e;
-  --color-ink-dim: #5c6370;
+  --color-canvas: #0e3b2e;
+  --color-surface: #134637;
+  --color-surface-elevated: #185140;
+  --color-line: #21604d;
+  --color-line-subtle: #1b5141;
+  --color-ink: #f2f5f3;
+  --color-ink-muted: #a8c2b9;
+  --color-ink-dim: #7d9e92;
   --color-accent: #5b9bf0;
   --color-accent-hover: #72abf5;
-  --color-err: #d96b6b;
-  --color-ok: #d4d9e1;
+  --color-err: #f08080;
+  --color-ok: #d8e5df;
 }
 
 @layer base {
@@ -83,9 +83,9 @@
   background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b3038;
+  background: #21604d;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a414c;
+  background: #2b7a62;
 }

@@ -52,17 +52,17 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
       <h1 className="sr-only">Jtype — Free Bengali and English Typing Practice</h1>
 
       {/* Compact, balanced control bar: language · mode · values */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#1D2128]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#1B5342]">
         {/* Row 1 on mobile: Language selector + Mode selector side-by-side */}
         <div className="flex items-center justify-between sm:justify-start gap-2.5">
-          <div className="inline-flex items-center bg-[#171A1F] p-1 rounded-lg border border-[#242931]">
+          <div className="inline-flex items-center bg-[#134637] p-1 rounded-lg border border-[#225F4D]">
             <button
               type="button"
               onClick={() => setLanguage('en')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 language === 'en'
-                  ? 'bg-[#232830] text-[#F0F2F5]'
-                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  ? 'bg-[#1F5C4A] text-[#F0F2F5]'
+                  : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
               }`}
             >
               English
@@ -72,22 +72,22 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
               onClick={() => setLanguage('bn')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 language === 'bn'
-                  ? 'bg-[#232830] text-[#F0F2F5]'
-                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  ? 'bg-[#1F5C4A] text-[#F0F2F5]'
+                  : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
               }`}
             >
               বাংলা
             </button>
           </div>
 
-          <div className="inline-flex items-center bg-[#171A1F] p-1 rounded-lg border border-[#242931]">
+          <div className="inline-flex items-center bg-[#134637] p-1 rounded-lg border border-[#225F4D]">
             <button
               type="button"
               onClick={() => setMode('time')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 mode === 'time'
-                  ? 'bg-[#232830] text-[#F0F2F5]'
-                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  ? 'bg-[#1F5C4A] text-[#F0F2F5]'
+                  : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
               }`}
             >
               Time
@@ -97,8 +97,8 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
               onClick={() => setMode('words')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[32px] ${
                 mode === 'words'
-                  ? 'bg-[#232830] text-[#F0F2F5]'
-                  : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                  ? 'bg-[#1F5C4A] text-[#F0F2F5]'
+                  : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
               }`}
             >
               Words
@@ -121,7 +121,7 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
                   className={`flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[34px] ${
                     timeSec === opt
                       ? 'text-[#5B9BF0] bg-[#5B9BF0]/10'
-                      : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                      : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
                   }`}
                 >
                   {opt}s
@@ -135,7 +135,7 @@ export function TypingPage({ onRecordSession }: TypingPageProps) {
                   className={`flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[34px] ${
                     wordCount === opt
                       ? 'text-[#5B9BF0] bg-[#5B9BF0]/10'
-                      : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                      : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
                   }`}
                 >
                   {opt}

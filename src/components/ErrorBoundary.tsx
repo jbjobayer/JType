@@ -23,10 +23,10 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-dvh bg-[#111315] text-[#E8EAED] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-xl bg-[#181B1F] border border-[#282D35] p-6 space-y-4">
+        <div className="min-h-dvh bg-[#0E3B2E] text-[#E8EAED] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-xl bg-[#144939] border border-[#276653] p-6 space-y-4">
             <h1 className="text-lg font-semibold text-[#E8EAED]">Jtype failed to render</h1>
-            <p className="text-sm text-[#8B929E] break-words">{this.state.message}</p>
+            <p className="text-sm text-[#A8C2B9] break-words">{this.state.message}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}

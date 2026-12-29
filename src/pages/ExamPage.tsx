@@ -102,9 +102,9 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
   if (activeExam) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#1E2228]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#1C5544]">
           <div>
-            <p className="text-xs text-[#8B929E] mb-1">
+            <p className="text-xs text-[#A8C2B9] mb-1">
               {activeExam.language === 'bn' ? 'পরীক্ষা চলছে · বাংলা' : 'Examination in progress · English'}
             </p>
             <h1
@@ -118,7 +118,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
           <button
             type="button"
             onClick={() => setActiveExam(null)}
-            className="text-xs text-[#8B929E] hover:text-[#E8EAED] px-3 py-1.5 rounded-md hover:bg-[#1C2026] transition-colors cursor-pointer"
+            className="text-xs text-[#A8C2B9] hover:text-[#E8EAED] px-3 py-1.5 rounded-md hover:bg-[#195241] transition-colors cursor-pointer"
           >
             Cancel exam
           </button>
@@ -140,18 +140,18 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1E2228]">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1C5544]">
         <div>
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight font-bengali">
             পরীক্ষা দিন
           </h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             BCC-style timed passage examinations. Exam rules and pass thresholds remain configurable until official criteria are provided.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+          <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
             <button
               type="button"
               onClick={() => {
@@ -159,7 +159,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                 setSelectedExamId(null);
               }}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               English Exam
@@ -171,7 +171,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                 setSelectedExamId(null);
               }}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা পরীক্ষা
@@ -181,7 +181,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
           <button
             type="button"
             onClick={() => setShowConfig((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#181B1F] border border-[#242930] text-xs font-medium text-[#A0A7B3] hover:text-[#E8EAED] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#144939] border border-[#225F4D] text-xs font-medium text-[#BED4CC] hover:text-[#E8EAED] transition-colors cursor-pointer whitespace-nowrap"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Settings
@@ -191,42 +191,42 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
 
       {/* Optional configurable rules drawer */}
       {showConfig && (
-        <div className="rounded-xl bg-[#16191D] border border-[#242930] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+        <div className="rounded-xl bg-[#134637] border border-[#225F4D] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
           <label className="space-y-1.5">
-            <span className="text-xs text-[#8B929E] block">Duration (minutes)</span>
+            <span className="text-xs text-[#A8C2B9] block">Duration (minutes)</span>
             <input
               type="number"
               min={1}
               max={30}
               value={customMinutes}
               onChange={(e) => setCustomMinutes(Math.max(1, Number(e.target.value) || 1))}
-              className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-[#E8EAED] tabular-nums"
+              className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-[#E8EAED] tabular-nums"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="text-xs text-[#8B929E] block">Penalty chars per error</span>
+            <span className="text-xs text-[#A8C2B9] block">Penalty chars per error</span>
             <input
               type="number"
               min={0}
               max={15}
               value={customPenalty}
               onChange={(e) => setCustomPenalty(Math.max(0, Number(e.target.value) || 0))}
-              className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-[#E8EAED] tabular-nums"
+              className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-[#E8EAED] tabular-nums"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="text-xs text-[#8B929E] block">Custom pass WPM (optional)</span>
+            <span className="text-xs text-[#A8C2B9] block">Custom pass WPM (optional)</span>
             <input
               type="number"
               min={1}
               placeholder="Unset"
               value={passWpm}
               onChange={(e) => setPassWpm(e.target.value)}
-              className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-[#E8EAED] placeholder:text-[#5D6470] tabular-nums"
+              className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-[#E8EAED] placeholder:text-[#7A9D90] tabular-nums"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="text-xs text-[#8B929E] block">Custom pass accuracy % (optional)</span>
+            <span className="text-xs text-[#A8C2B9] block">Custom pass accuracy % (optional)</span>
             <input
               type="number"
               min={1}
@@ -234,14 +234,14 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
               placeholder="Unset"
               value={passAcc}
               onChange={(e) => setPassAcc(e.target.value)}
-              className="w-full rounded-md bg-[#111315] border border-[#2A3038] px-3 py-2 text-[#E8EAED] placeholder:text-[#5D6470] tabular-nums"
+              className="w-full rounded-md bg-[#0E3B2E] border border-[#296A56] px-3 py-2 text-[#E8EAED] placeholder:text-[#7A9D90] tabular-nums"
             />
           </label>
         </div>
       )}
 
       {/* Available Exam Sets */}
-      <div className="divide-y divide-[#1E2228] border-y border-[#1E2228]">
+      <div className="divide-y divide-[#1C5544] border-y border-[#1C5544]">
         {availableExams.map((exam) => {
           const wordCount = exam.passage.trim().split(/\s+/).filter(Boolean).length;
           return (
@@ -249,11 +249,11 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
               key={exam.id}
               onClick={() => setSelectedExamId(exam.id)}
               className={`py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-                selectedExam?.id === exam.id ? 'bg-[#15181C]/60 -mx-4 px-4 rounded-lg' : ''
+                selectedExam?.id === exam.id ? 'bg-[#124436]/60 -mx-4 px-4 rounded-lg' : ''
               }`}
             >
               <div className="space-y-1.5 max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#8B929E]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#A8C2B9]">
                   <span className="inline-flex items-center gap-1 tabular-nums">
                     <Clock className="w-3.5 h-3.5" />
                     {exam.durationMinutes} min
@@ -275,7 +275,7 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                   {exam.title}
                 </h2>
                 <p
-                  className={`text-sm text-[#8B929E] ${
+                  className={`text-sm text-[#A8C2B9] ${
                     exam.language === 'bn' ? 'font-bengali' : ''
                   }`}
                 >
@@ -302,18 +302,18 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-semibold text-[#E8EAED]">Recent exam history</h3>
-          <span className="text-xs text-[#6B7280]">Browser local history</span>
+          <span className="text-xs text-[#8AA99D]">Browser local history</span>
         </div>
 
         {examResults.length === 0 ? (
-          <p className="text-sm text-[#8B929E] py-6 border-y border-[#1E2228]">
+          <p className="text-sm text-[#A8C2B9] py-6 border-y border-[#1C5544]">
             No exam attempts recorded in this browser yet. Complete an exam above to generate your detailed speed and accuracy report.
           </p>
         ) : (
-          <div className="overflow-x-auto border-y border-[#1E2228]">
+          <div className="overflow-x-auto border-y border-[#1C5544]">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-[#1E2228] text-xs text-[#8B929E]">
+                <tr className="border-b border-[#1C5544] text-xs text-[#A8C2B9]">
                   <th className="py-3 pr-4 font-medium">Exam</th>
                   <th className="py-3 px-3 font-medium text-right">Net WPM</th>
                   <th className="py-3 px-3 font-medium text-right">Gross WPM</th>
@@ -322,12 +322,12 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                   <th className="py-3 pl-3 font-medium text-right">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1A1E24]">
+              <tbody className="divide-y divide-[#185040]">
                 {examResults.slice(0, 8).map((r) => (
                   <tr
                     key={r.id}
                     onClick={() => setLatestResult(r)}
-                    className="hover:bg-[#16191D] transition-colors cursor-pointer"
+                    className="hover:bg-[#134637] transition-colors cursor-pointer"
                   >
                     <td className={`py-3 pr-4 text-[#E8EAED] ${r.language === 'bn' ? 'font-bengali' : ''}`}>
                       {r.examTitle}
@@ -341,10 +341,10 @@ export function ExamPage({ exams, examResults, onRecordExamResult }: ExamPagePro
                     <td className="py-3 px-3 text-right font-mono tabular-nums text-[#C8CDD6]">
                       {r.accuracy}%
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#8B929E]">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#A8C2B9]">
                       {formatDuration(r.elapsedSec)}
                     </td>
-                    <td className="py-3 pl-3 text-right text-xs text-[#6B7280] tabular-nums whitespace-nowrap">
+                    <td className="py-3 pl-3 text-right text-xs text-[#8AA99D] tabular-nums whitespace-nowrap">
                       {new Date(r.timestamp).toLocaleDateString()}
                     </td>
                   </tr>

@@ -23,11 +23,11 @@ export function JtypeLogo({ className = '' }: JtypeLogoProps) {
           width="25"
           height="25"
           rx="6.5"
-          fill="#171A1F"
-          stroke="#2C323B"
+          fill="#134637"
+          stroke="#2B6C58"
           strokeWidth="1.5"
         />
-        <rect x="4" y="4" width="20" height="17.5" rx="4" fill="#1F2329" />
+        <rect x="4" y="4" width="20" height="17.5" rx="4" fill="#1D5746" />
         <path
           d="M16.5 8.5V15.3C16.5 17.2 15.1 18.5 13.1 18.5C11.8 18.5 10.8 17.9 10.3 17"
           stroke="#5B9BF0"

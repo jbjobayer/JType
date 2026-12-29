@@ -147,34 +147,34 @@ export function TypingEngine({
   if (session.status === 'finished' && !hideResultPanel) {
     return (
       <div className="w-full py-4 sm:py-6">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pb-7 border-b border-[#22272F]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pb-7 border-b border-[#205B49]">
           <div>
-            <p className="text-xs text-[#8A929E] mb-1">WPM (Net)</p>
+            <p className="text-xs text-[#A8C2B9] mb-1">WPM (Net)</p>
             <p className="text-4xl sm:text-5xl font-semibold text-[#5B9BF0] tabular-nums tracking-tight">
               {session.metrics.netWpm}
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#8A929E] mb-1">Accuracy</p>
+            <p className="text-xs text-[#A8C2B9] mb-1">Accuracy</p>
             <p className="text-4xl sm:text-5xl font-semibold text-[#F0F2F5] tabular-nums tracking-tight">
               {session.metrics.accuracy}%
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#8A929E] mb-1">CPM</p>
+            <p className="text-xs text-[#A8C2B9] mb-1">CPM</p>
             <p className="text-3xl font-medium text-[#F0F2F5] tabular-nums pt-1.5">
               {session.metrics.cpm}
             </p>
           </div>
           <div>
-            <p className="text-xs text-[#8A929E] mb-1">Time</p>
+            <p className="text-xs text-[#A8C2B9] mb-1">Time</p>
             <p className="text-3xl font-medium text-[#F0F2F5] tabular-nums pt-1.5">
               {formatDuration(session.elapsedSec)}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 py-5 text-sm text-[#8A929E]">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 py-5 text-sm text-[#A8C2B9]">
           <span>
             Correct characters{' '}
             <strong className="text-[#F0F2F5] font-medium tabular-nums ml-1">
@@ -183,7 +183,7 @@ export function TypingEngine({
           </span>
           <span>
             Errors{' '}
-            <strong className="text-[#D96B6B] font-medium tabular-nums ml-1">
+            <strong className="text-[#F08080] font-medium tabular-nums ml-1">
               {session.metrics.incorrectChars}
             </strong>
           </span>
@@ -211,7 +211,7 @@ export function TypingEngine({
             <button
               type="button"
               onClick={onNextPrompt}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A1E24] text-[#F0F2F5] border border-[#2A3038] text-sm font-medium hover:bg-[#232830] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#185040] text-[#F0F2F5] border border-[#296A56] text-sm font-medium hover:bg-[#1F5C4A] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Next text
               <ArrowRight className="w-4 h-4" />
@@ -233,7 +233,7 @@ export function TypingEngine({
               : formatDuration(session.elapsedSec)}
           </span>
 
-          <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-1 text-xs sm:text-sm text-[#8A929E]">
+          <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-1 text-xs sm:text-sm text-[#A8C2B9]">
             <span>
               WPM{' '}
               <strong className="text-[#F0F2F5] font-medium ml-1">
@@ -265,7 +265,7 @@ export function TypingEngine({
                   <strong
                     className={
                       session.metrics.incorrectChars > 0
-                        ? 'text-[#D96B6B] font-medium ml-1'
+                        ? 'text-[#F08080] font-medium ml-1'
                         : 'text-[#F0F2F5] font-medium ml-1'
                     }
                   >
@@ -294,7 +294,7 @@ export function TypingEngine({
               inputRef.current?.focus({ preventScroll: true });
             }}
             aria-label="Restart typing session"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#8A929E] hover:text-[#F0F2F5] hover:bg-[#191D23] transition-colors cursor-pointer whitespace-nowrap min-h-[34px]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#A8C2B9] hover:text-[#F0F2F5] hover:bg-[#164E3D] transition-colors cursor-pointer whitespace-nowrap min-h-[34px]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Restart
@@ -303,7 +303,7 @@ export function TypingEngine({
       </div>
 
       {/* Minimal hairline progress indicator */}
-      <div className="w-full h-[2px] bg-[#1C2026] mb-6 sm:mb-8 overflow-hidden rounded-full">
+      <div className="w-full h-[2px] bg-[#195241] mb-6 sm:mb-8 overflow-hidden rounded-full">
         <div
           className="h-full bg-[#5B9BF0] transition-transform duration-150 origin-left"
           style={{
@@ -374,14 +374,14 @@ export function TypingEngine({
                 activeTypedWordNorm.length > 0 &&
                 !targetWord.startsWith(activeTypedWordNorm);
 
-              let wordClass = 'text-[#68707C]';
+              let wordClass = 'text-[#84A69A]';
               if (isExact) {
                 wordClass = 'text-[#F0F2F5]';
               } else if (isWrongPast) {
-                wordClass = 'text-[#D96B6B] underline decoration-[#D96B6B]/85 decoration-2 underline-offset-4';
+                wordClass = 'text-[#F08080] underline decoration-[#F08080]/85 decoration-2 underline-offset-4';
               } else if (isActive) {
                 wordClass = isActiveMismatch
-                  ? 'text-[#D96B6B] bg-[#D96B6B]/12 border-b-2 border-[#D96B6B]'
+                  ? 'text-[#F08080] bg-[#F08080]/12 border-b-2 border-[#F08080]'
                   : 'text-[#F0F2F5] bg-[#5B9BF0]/12 border-b-2 border-[#5B9BF0]';
               }
 
@@ -421,7 +421,7 @@ export function TypingEngine({
                     key={`sp-${idx}`}
                     ref={isCurrent ? activeAnchorRef : undefined}
                     className={`relative inline-block whitespace-pre ${
-                      isWrong ? 'bg-[#D96B6B]/20 border-b-2 border-[#D96B6B]' : ''
+                      isWrong ? 'bg-[#F08080]/20 border-b-2 border-[#F08080]' : ''
                     } ${isCorrect ? 'text-[#F0F2F5]' : ''}`}
                   >
                     {isCurrent && focused && (
@@ -443,11 +443,11 @@ export function TypingEngine({
                     const isCorrect = isTyped && typedChars[idx] === ch;
                     const isWrong = isTyped && typedChars[idx] !== ch;
 
-                    let colorClass = 'text-[#636B77]';
+                    let colorClass = 'text-[#7D9E92]';
                     if (isCorrect) colorClass = 'text-[#F0F2F5]';
                     if (isWrong) {
                       colorClass =
-                        'text-[#D96B6B] underline decoration-[#D96B6B]/85 decoration-2 underline-offset-4';
+                        'text-[#F08080] underline decoration-[#F08080]/85 decoration-2 underline-offset-4';
                     }
 
                     return (
@@ -473,8 +473,8 @@ export function TypingEngine({
         )}
 
         {!focused && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#101215]/50 pointer-events-none">
-            <span className="text-sm font-medium text-[#F0F2F5] px-4 py-2 rounded-md bg-[#171A1F] border border-[#2A3038]">
+          <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#0E3B2E]/50 pointer-events-none">
+            <span className="text-sm font-medium text-[#F0F2F5] px-4 py-2 rounded-md bg-[#134637] border border-[#296A56]">
               Tap or click here to focus
             </span>
           </div>
@@ -485,7 +485,7 @@ export function TypingEngine({
       {language === 'bn' && session.status === 'running' && (
         <div
           aria-live="polite"
-          className="mt-2 pt-3 border-t border-[#181C22] flex items-center justify-between gap-4 min-h-[2.75rem]"
+          className="mt-2 pt-3 border-t border-[#144939] flex items-center justify-between gap-4 min-h-[2.75rem]"
         >
           <span
             lang="bn"
@@ -493,7 +493,7 @@ export function TypingEngine({
               activeTypedWordNorm.length > 0 &&
               targetWordsList[activeWordIndex] &&
               !targetWordsList[activeWordIndex].startsWith(activeTypedWordNorm)
-                ? 'text-[#D96B6B]'
+                ? 'text-[#F08080]'
                 : 'text-[#F0F2F5]'
             }`}
           >
@@ -505,14 +505,14 @@ export function TypingEngine({
               />
             )}
           </span>
-          <span className="text-xs text-[#6B7380] whitespace-nowrap shrink-0">
+          <span className="text-xs text-[#8AA99D] whitespace-nowrap shrink-0">
             {session.isComposing ? 'Composing…' : 'Live'}
           </span>
         </div>
       )}
 
       {/* Subtle bottom cue */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-5 mt-2 border-t border-[#1A1E24] text-xs text-[#6B7380]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-5 mt-2 border-t border-[#185040] text-xs text-[#8AA99D]">
         <span>
           {language === 'bn'
             ? 'সরাসরি কিবোর্ডে টাইপ করুন (Unicode, Bijoy Unicode বা Avro Phonetic)'
@@ -520,7 +520,7 @@ export function TypingEngine({
         </span>
         <span className="hidden sm:inline">
           Press{' '}
-          <kbd className="font-mono px-1.5 py-0.5 rounded bg-[#181C21] text-[#9AA2AE] border border-[#262C35]">
+          <kbd className="font-mono px-1.5 py-0.5 rounded bg-[#144939] text-[#9AA2AE] border border-[#246350]">
             Esc
           </kbd>{' '}
           to restart

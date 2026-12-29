@@ -117,23 +117,23 @@ export function SmartLearnView({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1E2228]">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1C5544]">
         <div>
           <h2 className="text-2xl font-semibold text-[#E8EAED] tracking-tight">
             {language === 'en' ? 'English Smart Learn' : 'বাংলা Smart Learn'}
           </h2>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             Adaptive drills prioritize weak or slower characters and unlock new keys as accuracy crosses 93%.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+          <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
             <button
               type="button"
               onClick={() => onLanguageChange('en')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               English
@@ -142,7 +142,7 @@ export function SmartLearnView({
               type="button"
               onClick={() => onLanguageChange('bn')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা
@@ -151,7 +151,7 @@ export function SmartLearnView({
           <button
             type="button"
             onClick={handleResetProgress}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#1C2026] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs text-[#A8C2B9] hover:text-[#E8EAED] hover:bg-[#195241] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset stage
@@ -161,7 +161,7 @@ export function SmartLearnView({
 
       {/* Key mastery progress strip */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8B929E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A8C2B9]">
           <span>
             Unlocked keys:{' '}
             <strong className="text-[#E8EAED] tabular-nums">
@@ -199,19 +199,19 @@ export function SmartLearnView({
                 }
                 className={`w-9 h-9 rounded-md flex flex-col items-center justify-center border text-xs transition-colors ${
                   !unlocked
-                    ? 'bg-[#14171A] border-[#1E2228] text-[#454C57]'
+                    ? 'bg-[#114234] border-[#1C5544] text-[#454C57]'
                     : isWeak
                     ? 'bg-[#5B9BF0]/12 border-[#5B9BF0]/50 text-[#5B9BF0]'
                     : accuracy !== null && accuracy >= 95
                     ? 'bg-[#9FB8DC]/10 border-[#9FB8DC]/40 text-[#E8EAED]'
-                    : 'bg-[#181B1F] border-[#282E37] text-[#C8CDD6]'
+                    : 'bg-[#144939] border-[#276653] text-[#C8CDD6]'
                 }`}
               >
                 <span className={language === 'bn' ? 'font-bengali text-sm leading-none' : 'font-mono uppercase text-[11px]'}>
                   {ch}
                 </span>
                 {unlocked && accuracy !== null && (
-                  <span className="text-[8px] font-mono tabular-nums text-[#8B929E] leading-none mt-0.5">
+                  <span className="text-[8px] font-mono tabular-nums text-[#A8C2B9] leading-none mt-0.5">
                     {accuracy}%
                   </span>
                 )}
@@ -234,7 +234,7 @@ export function SmartLearnView({
 
       <VirtualKeyboard activeChar={activeChar} mode={language === 'bn' ? 'bijoy' : 'en'} />
 
-      <p className="text-xs text-[#6B7280]">
+      <p className="text-xs text-[#8AA99D]">
         Progress is stored locally in this browser for preview. Connect Supabase to sync Smart Learn stages across devices.
       </p>
     </div>

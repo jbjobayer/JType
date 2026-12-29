@@ -91,21 +91,21 @@ export function LessonsPage({
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight">
             {subMode === 'book' ? 'Lessons' : 'Smart Learn'}
           </h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             {subMode === 'book'
               ? 'Structured English and Bengali lessons starting from Lesson 1 / পাঠ-১.'
               : 'Adaptive key-by-key practice inspired by Keybr.'}
           </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+        <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
           <button
             type="button"
             onClick={() => setSubMode('book')}
             className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               subMode === 'book'
                 ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
-                : 'text-[#8B929E] hover:text-[#E8EAED]'
+                : 'text-[#A8C2B9] hover:text-[#E8EAED]'
             }`}
           >
             Book Lessons
@@ -116,7 +116,7 @@ export function LessonsPage({
             className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               subMode === 'smart'
                 ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
-                : 'text-[#8B929E] hover:text-[#E8EAED]'
+                : 'text-[#A8C2B9] hover:text-[#E8EAED]'
             }`}
           >
             Smart Learn
@@ -135,12 +135,12 @@ export function LessonsPage({
           {/* Lesson Sequence Sidebar */}
           <aside className="lg:col-span-4 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+              <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
                 <button
                   type="button"
                   onClick={() => handleLanguageSwitch('en')}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-                    language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                    language === 'en' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
                   }`}
                 >
                   English
@@ -149,7 +149,7 @@ export function LessonsPage({
                   type="button"
                   onClick={() => handleLanguageSwitch('bn')}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors ${
-                    language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                    language === 'bn' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
                   }`}
                 >
                   বাংলা
@@ -162,7 +162,7 @@ export function LessonsPage({
                     type="button"
                     onClick={() => setBnLayout('unicode')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      bnLayout === 'unicode' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#8B929E]'
+                      bnLayout === 'unicode' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#A8C2B9]'
                     }`}
                   >
                     Unicode
@@ -171,7 +171,7 @@ export function LessonsPage({
                     type="button"
                     onClick={() => setBnLayout('bijoy')}
                     className={`px-2 py-1 rounded cursor-pointer ${
-                      bnLayout === 'bijoy' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#8B929E]'
+                      bnLayout === 'bijoy' ? 'text-[#5B9BF0] bg-[#5B9BF0]/10' : 'text-[#A8C2B9]'
                     }`}
                   >
                     Bijoy Map
@@ -180,7 +180,7 @@ export function LessonsPage({
               )}
             </div>
 
-            <div className="divide-y divide-[#1E2228] border-y border-[#1E2228]">
+            <div className="divide-y divide-[#1C5544] border-y border-[#1C5544]">
               {filteredLessons.map((lesson) => {
                 const prog = lessonProgress[lesson.id];
                 const completedCount = prog?.completedStageIds.length ?? 0;
@@ -197,7 +197,7 @@ export function LessonsPage({
                       setUseTempPractice(false);
                     }}
                     className={`w-full text-left py-4 px-3 transition-colors cursor-pointer ${
-                      isSelected ? 'bg-[#181B1F]' : 'hover:bg-[#15181C]'
+                      isSelected ? 'bg-[#144939]' : 'hover:bg-[#124436]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -208,18 +208,18 @@ export function LessonsPage({
                       >
                         {lesson.label}
                       </span>
-                      <span className="text-xs text-[#6B7280] tabular-nums">
+                      <span className="text-xs text-[#8AA99D] tabular-nums">
                         {completedCount}/{lesson.stages.length} done
                       </span>
                     </div>
                     <p
-                      className={`text-xs text-[#8B929E] mt-1 ${
+                      className={`text-xs text-[#A8C2B9] mt-1 ${
                         lesson.language === 'bn' ? 'font-bengali' : ''
                       }`}
                     >
                       {lesson.title}
                     </p>
-                    <p className="text-[11px] text-[#5D6470] mt-1">
+                    <p className="text-[11px] text-[#7A9D90] mt-1">
                       {suppliedCount === 0
                         ? 'Awaiting supplied book text'
                         : `${suppliedCount}/${lesson.stages.length} exercises added`}
@@ -234,10 +234,10 @@ export function LessonsPage({
           <section className="lg:col-span-8 space-y-6">
             {activeLesson && activeStage && (
               <>
-                <div className="pb-5 border-b border-[#1E2228]">
+                <div className="pb-5 border-b border-[#1C5544]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#8B929E] mb-1">
+                      <p className="text-xs text-[#A8C2B9] mb-1">
                         {activeLesson.label} · {activeLesson.layoutNote}
                       </p>
                       <h2
@@ -249,7 +249,7 @@ export function LessonsPage({
                       </h2>
                     </div>
                     {progressForLesson && progressForLesson.bestWpm > 0 && (
-                      <div className="text-right text-xs text-[#8B929E] tabular-nums">
+                      <div className="text-right text-xs text-[#A8C2B9] tabular-nums">
                         Best: <strong className="text-[#5B9BF0]">{progressForLesson.bestWpm} WPM</strong>
                         {' · '}
                         {progressForLesson.bestAccuracy}%
@@ -272,8 +272,8 @@ export function LessonsPage({
                           }}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                             isActive
-                              ? 'bg-[#252A32] text-[#5B9BF0]'
-                              : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#181B1F]'
+                              ? 'bg-[#23614E] text-[#5B9BF0]'
+                              : 'text-[#A8C2B9] hover:text-[#E8EAED] hover:bg-[#144939]'
                           }`}
                         >
                           {done ? (
@@ -298,7 +298,7 @@ export function LessonsPage({
                     {activeStage.title}
                   </h3>
                   <p
-                    className={`text-sm text-[#8B929E] mt-1 ${
+                    className={`text-sm text-[#A8C2B9] mt-1 ${
                       activeLesson.language === 'bn' ? 'font-bengali' : ''
                     }`}
                   >
@@ -328,14 +328,14 @@ export function LessonsPage({
                   </>
                 ) : (
                   /* Honest missing book content state */
-                  <div className="rounded-xl bg-[#16191D] border border-[#242930] p-6 sm:p-8 space-y-5">
+                  <div className="rounded-xl bg-[#134637] border border-[#225F4D] p-6 sm:p-8 space-y-5">
                     <div className="flex items-start gap-3">
                       <BookOpen className="w-5 h-5 text-[#5B9BF0] shrink-0 mt-0.5" />
                       <div className="space-y-1.5">
                         <p className="text-sm font-medium text-[#E8EAED]">
                           Book content not yet supplied for {activeLesson.label} ({activeStage.type})
                         </p>
-                        <p className="text-sm text-[#8B929E] leading-relaxed">
+                        <p className="text-sm text-[#A8C2B9] leading-relaxed">
                           To keep Jtype faithful to your typing book, this exercise is left empty instead of fabricating textbook drills. You can paste the exact exercise text below for an instant session, or save it to this lesson inside the Admin Panel.
                         </p>
                       </div>
@@ -350,7 +350,7 @@ export function LessonsPage({
                           ? 'এখানে বইয়ের মূল অনুশীলন পাঠ্য পেস্ট করুন...'
                           : 'Paste exact exercise text from your book here...'
                       }
-                      className={`w-full rounded-lg bg-[#111315] border border-[#2A3038] px-4 py-3 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#5B9BF0] outline-none ${
+                      className={`w-full rounded-lg bg-[#0E3B2E] border border-[#296A56] px-4 py-3 text-sm text-[#E8EAED] placeholder:text-[#7A9D90] focus:border-[#5B9BF0] outline-none ${
                         activeLesson.language === 'bn' ? 'font-bengali' : 'font-mono'
                       }`}
                     />
@@ -367,7 +367,7 @@ export function LessonsPage({
                       <button
                         type="button"
                         onClick={() => onNavigate('admin')}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1D2127] border border-[#2C323B] text-sm text-[#E8EAED] hover:bg-[#252A32] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1B5342] border border-[#2B6C58] text-sm text-[#E8EAED] hover:bg-[#23614E] transition-colors cursor-pointer"
                       >
                         Manage lesson content in Admin
                         <ArrowRight className="w-3.5 h-3.5" />

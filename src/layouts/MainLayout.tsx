@@ -27,9 +27,9 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#101215] text-[#F0F2F5]">
+    <div className="min-h-dvh flex flex-col bg-[#0E3B2E] text-[#F0F2F5]">
       {/* Restrained single-row navigation */}
-      <header className="sticky top-0 z-30 bg-[#101215]/95 border-b border-[#1D2128]">
+      <header className="sticky top-0 z-30 bg-[#0E3B2E]/95 border-b border-[#1B5342]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6">
           <button
             type="button"
@@ -56,7 +56,7 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
                   } ${
                     isActive
                       ? 'text-[#F0F2F5]'
-                      : 'text-[#8A929E] hover:text-[#F0F2F5]'
+                      : 'text-[#A8C2B9] hover:text-[#F0F2F5]'
                   }`}
                 >
                   {item.label}
@@ -78,7 +78,7 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
               className={`hidden md:inline-flex items-center px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'admin'
                   ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
-                  : 'text-[#8A929E] hover:text-[#F0F2F5] hover:bg-[#1B1F25]'
+                  : 'text-[#A8C2B9] hover:text-[#F0F2F5] hover:bg-[#195241]'
               }`}
             >
               Admin
@@ -88,7 +88,7 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-[#C9CFD8] hover:bg-[#1B1F25] transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-[#C9CFD8] hover:bg-[#195241] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -99,7 +99,7 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-[#1D2128] bg-[#14171B] px-4 py-3 flex flex-col gap-0.5"
+            className="md:hidden border-t border-[#1B5342] bg-[#114234] px-4 py-3 flex flex-col gap-0.5"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -112,22 +112,22 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
                     item.isBn ? 'font-bengali text-[15px]' : ''
                   } ${
                     isActive
-                      ? 'bg-[#1D2229] text-[#5B9BF0]'
-                      : 'text-[#9AA2AE] hover:text-[#F0F2F5] hover:bg-[#191D23]'
+                      ? 'bg-[#1B5342] text-[#5B9BF0]'
+                      : 'text-[#9AA2AE] hover:text-[#F0F2F5] hover:bg-[#164E3D]'
                   }`}
                 >
                   {item.label}
                 </button>
               );
             })}
-            <div className="pt-2 mt-2 border-t border-[#22272F]">
+            <div className="pt-2 mt-2 border-t border-[#205B49]">
               <button
                 type="button"
                 onClick={() => handleSelect('admin')}
                 className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                   activeTab === 'admin'
                     ? 'bg-[#5B9BF0] text-[#0D1117] font-semibold'
-                    : 'text-[#9AA2AE] hover:text-[#F0F2F5] hover:bg-[#191D23]'
+                    : 'text-[#9AA2AE] hover:text-[#F0F2F5] hover:bg-[#164E3D]'
                 }`}
               >
                 Admin
@@ -143,8 +143,8 @@ export function MainLayout({ activeTab, onNavigate, children }: MainLayoutProps)
       </main>
 
       {/* Minimal footer */}
-      <footer className="border-t border-[#1A1E24] mt-auto">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#6B7380]">
+      <footer className="border-t border-[#185040] mt-auto">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#8AA99D]">
           <div className="flex items-center gap-2.5">
             <span className="text-[#9AA2AE] font-medium">Jtype</span>
             <span aria-hidden="true">·</span>

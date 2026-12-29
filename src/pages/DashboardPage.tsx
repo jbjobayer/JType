@@ -89,59 +89,59 @@ export function DashboardPage({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1E2228]">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#1C5544]">
         <div>
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight">Dashboard</h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             Typing speed, accuracy trends, lesson progress, and examination history.
           </p>
         </div>
-        <p className="text-xs text-[#6B7280]">{dbStatus.modeLabel}</p>
+        <p className="text-xs text-[#8AA99D]">{dbStatus.modeLabel}</p>
       </div>
 
       {/* Primary KPI row */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 pb-8 border-b border-[#1E2228]">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 pb-8 border-b border-[#1C5544]">
         <div>
-          <p className="text-xs text-[#8B929E] mb-1">Total typing time</p>
+          <p className="text-xs text-[#A8C2B9] mb-1">Total typing time</p>
           <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">
             {formatTotalTime(stats.totalSec)}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#8B929E] mb-1">Average WPM</p>
+          <p className="text-xs text-[#A8C2B9] mb-1">Average WPM</p>
           <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">
             {stats.avgWpm}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#8B929E] mb-1">Best WPM</p>
+          <p className="text-xs text-[#A8C2B9] mb-1">Best WPM</p>
           <p className="text-3xl font-semibold text-[#5B9BF0] tabular-nums">
             {stats.bestWpm}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#8B929E] mb-1">Average accuracy</p>
+          <p className="text-xs text-[#A8C2B9] mb-1">Average accuracy</p>
           <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">
             {sessions.length > 0 ? `${stats.avgAcc}%` : '—'}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#8B929E] mb-1">Completed lessons</p>
+          <p className="text-xs text-[#A8C2B9] mb-1">Completed lessons</p>
           <p className="text-3xl font-semibold text-[#E8EAED] tabular-nums">
             {stats.completedLessons}{' '}
-            <span className="text-sm font-normal text-[#6B7280]">/ {lessons.length}</span>
+            <span className="text-sm font-normal text-[#8AA99D]">/ {lessons.length}</span>
           </p>
         </div>
       </div>
 
       {/* Performance Charts */}
       {sessions.length === 0 ? (
-        <div className="rounded-xl bg-[#16191D] border border-[#242930] p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="rounded-xl bg-[#134637] border border-[#225F4D] p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-lg">
             <h2 className="text-lg font-semibold text-[#E8EAED]">
               No practice sessions yet
             </h2>
-            <p className="text-sm text-[#8B929E] leading-relaxed">
+            <p className="text-sm text-[#A8C2B9] leading-relaxed">
               Complete a typing test, Smart Learn round, or game to see your live WPM and accuracy charts here. Progress currently stays inside this browser until Supabase is connected.
             </p>
           </div>
@@ -156,21 +156,21 @@ export function DashboardPage({
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="rounded-xl bg-[#15181C] border border-[#22272F] p-5">
+          <div className="rounded-xl bg-[#124436] border border-[#205B49] p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-semibold text-[#E8EAED]">WPM over recent sessions</h2>
-              <span className="text-xs text-[#6B7280] tabular-nums">Last {chartData.length}</span>
+              <span className="text-xs text-[#8AA99D] tabular-nums">Last {chartData.length}</span>
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-                  <CartesianGrid stroke="#22272F" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="session" stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
+                  <CartesianGrid stroke="#205B49" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="session" stroke="#8AA99D" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#8AA99D" fontSize={11} tickLine={false} axisLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#171A1F',
-                      border: '1px solid #2A3038',
+                      backgroundColor: '#134637',
+                      border: '1px solid #296A56',
                       borderRadius: '8px',
                       color: '#F0F2F5',
                       fontSize: '12px',
@@ -190,21 +190,21 @@ export function DashboardPage({
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#15181C] border border-[#22272F] p-5">
+          <div className="rounded-xl bg-[#124436] border border-[#205B49] p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-semibold text-[#E8EAED]">Accuracy trend (%)</h2>
-              <span className="text-xs text-[#6B7280] tabular-nums">Last {chartData.length}</span>
+              <span className="text-xs text-[#8AA99D] tabular-nums">Last {chartData.length}</span>
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-                  <CartesianGrid stroke="#22272F" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="session" stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis domain={[0, 100]} stroke="#6B7280" fontSize={11} tickLine={false} axisLine={false} />
+                  <CartesianGrid stroke="#205B49" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="session" stroke="#8AA99D" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis domain={[0, 100]} stroke="#8AA99D" fontSize={11} tickLine={false} axisLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#171A1F',
-                      border: '1px solid #2A3038',
+                      backgroundColor: '#134637',
+                      border: '1px solid #296A56',
                       borderRadius: '8px',
                       color: '#F0F2F5',
                       fontSize: '12px',
@@ -227,14 +227,14 @@ export function DashboardPage({
       )}
 
       {/* Learning Progress */}
-      <section className="space-y-3 py-6 border-y border-[#1E2228]">
+      <section className="space-y-3 py-6 border-y border-[#1C5544]">
         <div className="flex items-center justify-between text-sm">
           <h2 className="font-semibold text-[#E8EAED]">Lesson stage progress</h2>
-          <span className="text-xs text-[#8B929E] tabular-nums">
+          <span className="text-xs text-[#A8C2B9] tabular-nums">
             {stats.totalCompletedStages} / {stats.totalStages} stages ({stageProgressPct}%)
           </span>
         </div>
-        <div className="w-full h-2 rounded-full bg-[#1C2026] overflow-hidden">
+        <div className="w-full h-2 rounded-full bg-[#195241] overflow-hidden">
           <div
             className="h-full bg-[#5B9BF0] rounded-full transition-transform duration-300 origin-left"
             style={{ transform: `scaleX(${stageProgressPct / 100})` }}
@@ -247,23 +247,23 @@ export function DashboardPage({
         <section className="space-y-4">
           <h2 className="text-base font-semibold text-[#E8EAED]">Recent activity</h2>
           {sessions.length === 0 ? (
-            <p className="text-sm text-[#8B929E] py-4 border-t border-[#1E2228]">
+            <p className="text-sm text-[#A8C2B9] py-4 border-t border-[#1C5544]">
               Recent typing tests, Smart Learn rounds, and games will appear here.
             </p>
           ) : (
-            <div className="divide-y divide-[#1A1E24] border-y border-[#1E2228]">
+            <div className="divide-y divide-[#185040] border-y border-[#1C5544]">
               {sessions.slice(0, 7).map((s) => (
                 <div key={s.id} className="py-3 flex items-center justify-between gap-4 text-sm">
                   <div>
                     <p className="text-[#E8EAED]">{s.modeLabel}</p>
-                    <p className="text-xs text-[#6B7280] mt-0.5">
+                    <p className="text-xs text-[#8AA99D] mt-0.5">
                       {s.language === 'bn' ? 'বাংলা' : 'English'} · {formatDuration(s.durationSec)} ·{' '}
                       {new Date(s.timestamp).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="text-right tabular-nums shrink-0">
                     <p className="font-mono font-medium text-[#5B9BF0]">{s.wpm} WPM</p>
-                    <p className="text-xs text-[#8B929E]">{s.accuracy}%</p>
+                    <p className="text-xs text-[#A8C2B9]">{s.accuracy}%</p>
                   </div>
                 </div>
               ))}
@@ -283,24 +283,24 @@ export function DashboardPage({
             </button>
           </div>
           {examResults.length === 0 ? (
-            <p className="text-sm text-[#8B929E] py-4 border-t border-[#1E2228]">
+            <p className="text-sm text-[#A8C2B9] py-4 border-t border-[#1C5544]">
               Completed BCC-style exams will be listed here with net and gross WPM.
             </p>
           ) : (
-            <div className="divide-y divide-[#1A1E24] border-y border-[#1E2228]">
+            <div className="divide-y divide-[#185040] border-y border-[#1C5544]">
               {examResults.slice(0, 7).map((e) => (
                 <div key={e.id} className="py-3 flex items-center justify-between gap-4 text-sm">
                   <div>
                     <p className={`text-[#E8EAED] ${e.language === 'bn' ? 'font-bengali' : ''}`}>
                       {e.examTitle}
                     </p>
-                    <p className="text-xs text-[#6B7280] mt-0.5">
+                    <p className="text-xs text-[#8AA99D] mt-0.5">
                       {formatDuration(e.elapsedSec)} · {new Date(e.timestamp).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="text-right tabular-nums shrink-0">
                     <p className="font-mono font-medium text-[#E8EAED]">{e.netWpm} Net</p>
-                    <p className="text-xs text-[#8B929E]">{e.accuracy}%</p>
+                    <p className="text-xs text-[#A8C2B9]">{e.accuracy}%</p>
                   </div>
                 </div>
               ))}

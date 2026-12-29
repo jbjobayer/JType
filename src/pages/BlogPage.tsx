@@ -16,7 +16,7 @@ function ArticleImage({ post, aspectClass }: { post: BlogPost; aspectClass: stri
   if (!post.coverImage || failed) {
     return (
       <div
-        className={`w-full ${aspectClass} rounded-lg bg-[#181C21] border border-[#242A32] flex flex-col justify-between p-5`}
+        className={`w-full ${aspectClass} rounded-lg bg-[#144939] border border-[#242A32] flex flex-col justify-between p-5`}
       >
         <BookOpen className="w-5 h-5 text-[#5B9BF0]/75" />
         <p className="text-sm font-medium text-[#C8CDD6] line-clamp-2">{post.category}</p>
@@ -25,7 +25,7 @@ function ArticleImage({ post, aspectClass }: { post: BlogPost; aspectClass: stri
   }
 
   return (
-    <div className={`w-full ${aspectClass} rounded-lg overflow-hidden bg-[#181B1F]`}>
+    <div className={`w-full ${aspectClass} rounded-lg overflow-hidden bg-[#144939]`}>
       <img
         src={post.coverImage}
         alt={post.imageAlt}
@@ -93,14 +93,14 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
         <button
           type="button"
           onClick={() => onSelectSlug(null)}
-          className="inline-flex items-center gap-1.5 text-sm text-[#8B929E] hover:text-[#E8EAED] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm text-[#A8C2B9] hover:text-[#E8EAED] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Blog
         </button>
 
         <header className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#8B929E]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#A8C2B9]">
             <span className="text-[#5B9BF0]">{activePost.category}</span>
             <span aria-hidden="true">·</span>
             <span>{activePost.publishedAt}</span>
@@ -114,7 +114,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
             {activePost.title}
           </h1>
 
-          <p className="text-lg text-[#A0A7B3] leading-relaxed">{activePost.excerpt}</p>
+          <p className="text-lg text-[#BED4CC] leading-relaxed">{activePost.excerpt}</p>
         </header>
 
         {activePost.coverImage && (
@@ -130,7 +130,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
         {/* Non-intrusive future AdSense slot — strictly in Blog only, never in Typing/Exam */}
         <div
           aria-label="Reserved future advertising slot"
-          className="py-5 px-4 border-y border-[#1E2228] text-center text-xs text-[#5D6470]"
+          className="py-5 px-4 border-y border-[#1C5544] text-center text-xs text-[#7A9D90]"
         >
           Future Blog Ad Placement (No ads ever shown in Typing or Exam views)
         </div>
@@ -149,7 +149,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
                 }}
                 className="group text-left space-y-2 cursor-pointer"
               >
-                <p className="text-xs text-[#8B929E]">
+                <p className="text-xs text-[#A8C2B9]">
                   {post.category} · {post.readTimeMin} min
                 </p>
                 <h3 className="text-sm font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-snug">
@@ -166,23 +166,23 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
   return (
     <div className="space-y-10">
       {/* Blog header & Search */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-[#1E2228]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-[#1C5544]">
         <div>
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight">Blog</h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             Computer basics, typing craft, keyboards, Windows, Office, and everyday tech guides.
           </p>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#8AA99D] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles..."
             aria-label="Search blog articles"
-            className="w-full rounded-lg bg-[#181B1F] border border-[#252A32] pl-9 pr-3 py-2 text-sm text-[#E8EAED] placeholder:text-[#5D6470] focus:border-[#5B9BF0] outline-none"
+            className="w-full rounded-lg bg-[#144939] border border-[#23614E] pl-9 pr-3 py-2 text-sm text-[#E8EAED] placeholder:text-[#7A9D90] focus:border-[#5B9BF0] outline-none"
           />
         </div>
       </div>
@@ -192,20 +192,20 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
         <button
           type="button"
           onClick={() => onSelectSlug(featuredPost.slug)}
-          className="group w-full grid grid-cols-1 lg:grid-cols-12 gap-7 items-center text-left pb-10 border-b border-[#1E2228] cursor-pointer"
+          className="group w-full grid grid-cols-1 lg:grid-cols-12 gap-7 items-center text-left pb-10 border-b border-[#1C5544] cursor-pointer"
         >
           <div className="lg:col-span-7">
             <ArticleImage post={featuredPost} aspectClass="aspect-[16/9]" />
           </div>
           <div className="lg:col-span-5 space-y-3">
-            <p className="text-xs text-[#8B929E]">
+            <p className="text-xs text-[#A8C2B9]">
               Featured · {featuredPost.category} · {featuredPost.readTimeMin} min read
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-tight tracking-tight">
               {featuredPost.title}
             </h2>
-            <p className="text-sm text-[#9AA2AF] leading-relaxed">{featuredPost.excerpt}</p>
-            <p className="text-xs text-[#6B7280] pt-1">
+            <p className="text-sm text-[#B7CFC6] leading-relaxed">{featuredPost.excerpt}</p>
+            <p className="text-xs text-[#8AA99D] pt-1">
               {featuredPost.publishedAt} · {featuredPost.author}
             </p>
           </div>
@@ -222,8 +222,8 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeCategory === cat
-                  ? 'bg-[#252A32] text-[#5B9BF0]'
-                  : 'text-[#8B929E] hover:text-[#E8EAED] hover:bg-[#171A1E]'
+                  ? 'bg-[#23614E] text-[#5B9BF0]'
+                  : 'text-[#A8C2B9] hover:text-[#E8EAED] hover:bg-[#134637]'
               }`}
             >
               {cat}
@@ -231,12 +231,12 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
           ))}
         </div>
 
-        <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930] self-start sm:self-center shrink-0">
+        <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D] self-start sm:self-center shrink-0">
           <button
             type="button"
             onClick={() => setSortMode('latest')}
             className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-              sortMode === 'latest' ? 'bg-[#262B33] text-[#E8EAED]' : 'text-[#8B929E]'
+              sortMode === 'latest' ? 'bg-[#246350] text-[#E8EAED]' : 'text-[#A8C2B9]'
             }`}
           >
             Latest
@@ -245,7 +245,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
             type="button"
             onClick={() => setSortMode('popular')}
             className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
-              sortMode === 'popular' ? 'bg-[#262B33] text-[#E8EAED]' : 'text-[#8B929E]'
+              sortMode === 'popular' ? 'bg-[#246350] text-[#E8EAED]' : 'text-[#A8C2B9]'
             }`}
           >
             Popular
@@ -255,7 +255,7 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
 
       {/* Article Grid */}
       {filteredPosts.length === 0 ? (
-        <p className="text-sm text-[#8B929E] py-10 text-center border-y border-[#1E2228]">
+        <p className="text-sm text-[#A8C2B9] py-10 text-center border-y border-[#1C5544]">
           No articles match your search or selected category.
         </p>
       ) : (
@@ -269,13 +269,13 @@ export function BlogPage({ posts, categories, selectedSlug, onSelectSlug }: Blog
             >
               <ArticleImage post={post} aspectClass="aspect-[4/3]" />
               <div className="space-y-1.5">
-                <p className="text-xs text-[#8B929E]">
+                <p className="text-xs text-[#A8C2B9]">
                   {post.category} · {post.publishedAt} · {post.readTimeMin} min
                 </p>
                 <h3 className="text-base font-semibold text-[#E8EAED] group-hover:text-[#5B9BF0] transition-colors leading-snug">
                   {post.title}
                 </h3>
-                <p className="text-sm text-[#8B929E] line-clamp-2 leading-relaxed">
+                <p className="text-sm text-[#A8C2B9] line-clamp-2 leading-relaxed">
                   {post.excerpt}
                 </p>
               </div>

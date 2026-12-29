@@ -210,24 +210,24 @@ export function GamePage({ onRecordSession }: GamePageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#1E2228]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#1C5544]">
         <div>
           <h1 className="text-3xl font-semibold text-[#E8EAED] tracking-tight">
             Wordfall
           </h1>
-          <p className="text-sm text-[#8B929E] mt-1">
+          <p className="text-sm text-[#A8C2B9] mt-1">
             Type falling words accurately before they reach the baseline.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+          <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
             <button
               type="button"
               disabled={status === 'playing'}
               onClick={() => setLanguage('en')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors disabled:opacity-50 ${
-                language === 'en' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'en' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               English
@@ -237,14 +237,14 @@ export function GamePage({ onRecordSession }: GamePageProps) {
               disabled={status === 'playing'}
               onClick={() => setLanguage('bn')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium font-bengali cursor-pointer transition-colors disabled:opacity-50 ${
-                language === 'bn' ? 'bg-[#262B33] text-[#5B9BF0]' : 'text-[#8B929E] hover:text-[#E8EAED]'
+                language === 'bn' ? 'bg-[#246350] text-[#5B9BF0]' : 'text-[#A8C2B9] hover:text-[#E8EAED]'
               }`}
             >
               বাংলা
             </button>
           </div>
 
-          <div className="flex items-center gap-1 bg-[#181B1F] p-1 rounded-lg border border-[#242930]">
+          <div className="flex items-center gap-1 bg-[#144939] p-1 rounded-lg border border-[#225F4D]">
             {(Object.keys(DIFFICULTY_CFG) as Difficulty[]).map((d) => (
               <button
                 key={d}
@@ -253,8 +253,8 @@ export function GamePage({ onRecordSession }: GamePageProps) {
                 onClick={() => setDifficulty(d)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors disabled:opacity-50 ${
                   difficulty === d
-                    ? 'bg-[#262B33] text-[#E8EAED]'
-                    : 'text-[#8B929E] hover:text-[#E8EAED]'
+                    ? 'bg-[#246350] text-[#E8EAED]'
+                    : 'text-[#A8C2B9] hover:text-[#E8EAED]'
                 }`}
               >
                 {DIFFICULTY_CFG[d].label}
@@ -266,7 +266,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
 
       {/* Live Game Stats */}
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm tabular-nums">
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[#8B929E]">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[#A8C2B9]">
           <span>
             Score <strong className="text-[#5B9BF0] font-semibold ml-1 text-base">{score}</strong>
           </span>
@@ -289,7 +289,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             <Heart
               key={i}
               className={`w-4 h-4 transition-colors ${
-                i < lives ? 'text-[#D96B6B] fill-[#D96B6B]' : 'text-[#2D333C]'
+                i < lives ? 'text-[#F08080] fill-[#F08080]' : 'text-[#2B6C58]'
               }`}
             />
           ))}
@@ -299,7 +299,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
       {/* Play Stage */}
       <div
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
-        className="relative w-full h-[380px] sm:h-[430px] rounded-xl bg-[#15181C] border border-[#242930] overflow-hidden cursor-text"
+        className="relative w-full h-[380px] sm:h-[430px] rounded-xl bg-[#124436] border border-[#225F4D] overflow-hidden cursor-text"
       >
         {/* Falling words */}
         {status === 'playing' &&
@@ -318,8 +318,8 @@ export function GamePage({ onRecordSession }: GamePageProps) {
                   language === 'bn' ? 'font-bengali text-lg' : 'font-mono text-base'
                 } ${
                   isMatchedPrefix
-                    ? 'bg-[#22272F] border-[#5B9BF0]/70 text-[#F0F2F5]'
-                    : 'bg-[#191D22]/90 border-[#282E37] text-[#C8CDD6]'
+                    ? 'bg-[#205B49] border-[#5B9BF0]/70 text-[#F0F2F5]'
+                    : 'bg-[#164E3D]/90 border-[#276653] text-[#C8CDD6]'
                 }`}
               >
                 {language === 'bn' ? (
@@ -335,7 +335,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
           })}
 
         {/* Baseline */}
-        <div className="absolute left-0 right-0 bottom-12 h-[1px] bg-[#2D333D]" />
+        <div className="absolute left-0 right-0 bottom-12 h-[1px] bg-[#2B6C58]" />
 
         {/* Idle Overlay */}
         {status === 'idle' && (
@@ -356,11 +356,11 @@ export function GamePage({ onRecordSession }: GamePageProps) {
 
         {/* Game Over Overlay */}
         {status === 'gameover' && (
-          <div className="absolute inset-0 bg-[#111315]/88 backdrop-blur-[2px] flex flex-col items-center justify-center gap-6 px-6 text-center">
+          <div className="absolute inset-0 bg-[#0E3B2E]/88 backdrop-blur-[2px] flex flex-col items-center justify-center gap-6 px-6 text-center">
             <div>
-              <p className="text-xs text-[#8B929E] mb-1">Game complete</p>
+              <p className="text-xs text-[#A8C2B9] mb-1">Game complete</p>
               <p className="text-5xl font-semibold text-[#5B9BF0] tabular-nums">{score}</p>
-              <p className="text-sm text-[#8B929E] mt-2 tabular-nums">
+              <p className="text-sm text-[#A8C2B9] mt-2 tabular-nums">
                 {hits} words · {liveWpm} WPM · {liveAccuracy}% accuracy
               </p>
             </div>
@@ -376,7 +376,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
         )}
 
         {/* Bottom inline typing target bar */}
-        <div className="absolute bottom-0 left-0 right-0 h-12 px-4 flex items-center justify-between bg-[#111315]/90 border-t border-[#1F242B]">
+        <div className="absolute bottom-0 left-0 right-0 h-12 px-4 flex items-center justify-between bg-[#0E3B2E]/90 border-t border-[#1C5544]">
           <input
             ref={inputRef}
             type="text"
@@ -398,7 +398,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             aria-label="Game typing input"
             spellCheck={false}
             autoComplete="off"
-            className={`w-full bg-transparent text-sm text-[#E8EAED] placeholder:text-[#5D6470] outline-none ${
+            className={`w-full bg-transparent text-sm text-[#E8EAED] placeholder:text-[#7A9D90] outline-none ${
               language === 'bn' ? 'font-bengali text-base' : 'font-mono'
             }`}
           />
@@ -406,7 +406,7 @@ export function GamePage({ onRecordSession }: GamePageProps) {
             <button
               type="button"
               onClick={() => setStatus('gameover')}
-              className="text-xs text-[#8B929E] hover:text-[#E8EAED] whitespace-nowrap ml-3 cursor-pointer"
+              className="text-xs text-[#A8C2B9] hover:text-[#E8EAED] whitespace-nowrap ml-3 cursor-pointer"
             >
               End
             </button>

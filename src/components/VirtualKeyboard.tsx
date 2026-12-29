@@ -9,8 +9,8 @@ export function VirtualKeyboard({ activeChar, mode }: VirtualKeyboardProps) {
   const matched = findKeyForChar(activeChar, mode);
 
   return (
-    <div className="w-full pt-5 border-t border-[#1F242B]">
-      <div className="flex items-center justify-between text-xs text-[#8B929E] mb-3">
+    <div className="w-full pt-5 border-t border-[#1C5544]">
+      <div className="flex items-center justify-between text-xs text-[#A8C2B9] mb-3">
         <span>
           {mode === 'bijoy' ? 'Bijoy reference map' : 'QWERTY reference map'}
         </span>
@@ -40,14 +40,14 @@ export function VirtualKeyboard({ activeChar, mode }: VirtualKeyboardProps) {
                   className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-md flex flex-col items-center justify-center border text-xs transition-colors ${
                     isActive
                       ? 'bg-[#5B9BF0] text-[#0D1117] border-[#5B9BF0] font-semibold'
-                      : 'bg-[#171A1E] text-[#9AA2AF] border-[#252A32]'
+                      : 'bg-[#134637] text-[#B7CFC6] border-[#23614E]'
                   }`}
                 >
                   <span className={mode === 'bijoy' ? 'font-bengali text-sm leading-none' : 'font-mono uppercase text-[11px]'}>
                     {mode === 'bijoy' ? key.bijoy : key.en}
                   </span>
                   {mode === 'bijoy' && (
-                    <span className={`text-[9px] font-mono leading-none mt-0.5 ${isActive ? 'text-[#0D1117]/75' : 'text-[#5D6470]'}`}>
+                    <span className={`text-[9px] font-mono leading-none mt-0.5 ${isActive ? 'text-[#0D1117]/75' : 'text-[#7A9D90]'}`}>
                       {key.code.toUpperCase()}
                     </span>
                   )}
@@ -63,7 +63,7 @@ export function VirtualKeyboard({ activeChar, mode }: VirtualKeyboardProps) {
           className={`w-48 h-8 rounded-md border flex items-center justify-center text-[11px] transition-colors mt-0.5 ${
             activeChar === ' '
               ? 'bg-[#5B9BF0] text-[#0D1117] border-[#5B9BF0] font-semibold'
-              : 'bg-[#171A1E] text-[#6B7280] border-[#252A32]'
+              : 'bg-[#134637] text-[#8AA99D] border-[#23614E]'
           }`}
         >
           Space
