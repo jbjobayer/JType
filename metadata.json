@@ -1,0 +1,6 @@
+{
+  "name": "Jtype",
+  "description": "Minimalist Bengali and English typing practice, book-based lessons, Smart Learn, typing games, BCC-style exams, and tech blog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
